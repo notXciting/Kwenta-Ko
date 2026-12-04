@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Reports, exports, receipts, backup and app lock. -->
+<resources>
+    <string name="action_share">Share</string>
+    <string name="action_share_pdf">Share PDF</string>
+    <string name="action_share_csv">Share CSV</string>
+    <string name="action_share_receipt">Share receipt</string>
+    <string name="action_preview_report">Preview report</string>
+    <string name="report_preview_title">Report preview</string>
+    <string name="receipt_preview_title">Receipt</string>
+    <string name="action_close">Close</string>
+    <string name="action_zoom_in">Zoom in</string>
+    <string name="action_zoom_out">Zoom out</string>
+    <string name="preview_page">Page %1$d of %2$d</string>
+    <string name="msg_share_failed">Could not open sharing. The file was still made.</string>
+    <string name="msg_export_ready">Ready: %1$s</string>
+    <string name="range_custom">Choose dates</string>
+
+    <!-- Reports -->
+    <string name="reports_title">Reports</string>
+    <string name="report_summary">Summary</string>
+    <string name="report_total_sales">Total sales</string>
+    <string name="report_sale_count">Number of sales</string>
+    <plurals name="report_sales_count_sub">
+        <item quantity="one">%1$d sale</item>
+        <item quantity="other">%1$d sales</item>
+    </plurals>
+    <string name="report_total_purchases">Total purchases</string>
+    <string name="report_total_expenses">Total expenses</string>
+    <string name="report_profit">Profit</string>
+    <string name="report_item_sales">Item sales</string>
+    <string name="report_cost_of_goods">Cost of items sold</string>
+    <string name="report_margin">Margin: %1$s%%</string>
+    <string name="report_delivery_fees">Delivery fees charged</string>
+    <string name="report_business_expenses">Other business expenses</string>
+        <string name="report_net_profit">Net profit</string>
+    <string name="report_transport_in_cost_note">Pickup costs are counted in the cost of items sold (Settings: include transport cost in item cost).</string>
+    <string name="report_by_period">Sales and expenses over time</string>
+    <string name="report_period_col">Period</string>
+    <string name="report_best_sellers">Best-selling items</string>
+    <string name="report_item_row">Sold %1$s · profit %2$s</string>
+    <string name="report_top_customers">Top customers</string>
+    <string name="report_still_owes">Still owes %1$s</string>
+    <string name="report_transport_routes">Transport cost by route</string>
+    <string name="report_route">Route</string>
+    <plurals name="report_route_row">
+        <item quantity="one">%1$s (%2$d time)</item>
+        <item quantity="other">%1$s (%2$d times)</item>
+    </plurals>
+    <string name="report_pickup_from">Pickup from %1$s</string>
+    <string name="report_delivery_to">Delivery to %1$s</string>
+    <string name="report_pickup_by_supplier">Transport per supplier (pickup)</string>
+    <string name="report_delivery_by_customer">Transport per customer (delivery)</string>
+    <string name="report_nothing">Nothing recorded.</string>
+    <string name="report_empty_title">Nothing in this period</string>
+    <string name="report_empty_hint">Choose another date range, or record some sales and expenses first.</string>
+    <string name="chart_description">Chart of sales and expenses. Total sales %1$s, total expenses %2$s.</string>
+    <string name="chart_show_numbers">Show numbers</string>
+    <string name="chart_hide_numbers">Hide numbers</string>
+    <string name="chart_table_hint">Sales / expenses for each period.</string>
+
+    <!-- Exports -->
+    <string name="export_title">KwentaKo Report</string>
+    <string name="export_period">Period</string>
+    <string name="export_period_value">%1$s to %2$s</string>
+    <string name="export_generated">Made on</string>
+    <string name="export_from">From</string>
+    <string name="export_to">To</string>
+    <string name="export_times">Times</string>
+    <string name="export_footer">Made with KwentaKo on %1$s · page %2$d</string>
+
+    <!-- Receipts -->
+    <string name="receipt_number">Receipt #%1$d</string>
+    <string name="receipt_customer">Customer: %1$s</string>
+    <string name="receipt_total">TOTAL</string>
+    <string name="receipt_thanks">Thank you!</string>
+    <string name="receipt_as_image">Send picture</string>
+    <string name="receipt_as_pdf">Send PDF</string>
+
+    <!-- Backup -->
+    <string name="channel_backup" translatable="false">KwentaKo Backup</string>
+    <string name="backup_title">Backup &amp; restore</string>
+    <string name="backup_last">Last backup</string>
+    <string name="backup_never">Never</string>
+    <string name="backup_explain">A backup is one file with all your records: items, sales, purchases, payments, customers, suppliers, and expenses (with your own categories and names). Keep it somewhere outside this phone.</string>
+    <string name="backup_save_phone">Save backup to phone</string>
+    <string name="backup_share">Send backup (Google Drive, Gmail…)</string>
+    <string name="backup_share_hint">Not included: receipt photos, and settings like your business name and PIN.</string>
+    <string name="backup_weekly_reminder">Remind me every week</string>
+    <string name="backup_restore_title">Restore from a backup</string>
+    <string name="backup_restore_explain">Replaces ALL records on this phone with the ones in the backup. A safety copy of the current records is kept.</string>
+    <string name="backup_restore">Choose backup file</string>
+    <string name="backup_restore_now">Replace my records</string>
+    <string name="backup_restore_confirm">In this backup:\nSales: %1$d\nPurchases: %2$d\nExpenses: %3$d\nItems: %4$d\n\nReplace everything on this phone with it? The app will restart.</string>
+    <string name="backup_not_kwentako">This is not a KwentaKo backup. Please choose a file whose name starts with KwentaKo_Backup.</string>
+    <string name="backup_too_new">This backup was made by a newer KwentaKo. Please update the app first.</string>
+    <string name="backup_damaged">This backup file is damaged and cannot be used.</string>
+    <string name="msg_backup_saved">Backup saved</string>
+    <string name="msg_backup_failed">Could not finish. Please try again.</string>
+    <string name="notice_backup_title">Time to back up your records</string>
+    <string name="notice_backup_never">You have not made a backup yet. It only takes a moment.</string>
+    <plurals name="notice_backup_days">
+        <item quantity="one">Last backup was %1$d day ago.</item>
+        <item quantity="other">Last backup was %1$d days ago.</item>
+    </plurals>
+
+    <!-- App lock -->
+    <string name="settings_app_lock">App lock</string>
+    <string name="lock_is_on">PIN lock is on. KwentaKo asks for the PIN when opened.</string>
+    <string name="lock_is_off">Lock KwentaKo with a 4-digit PIN so others cannot see your records.</string>
+    <string name="lock_turn_on">Turn on PIN lock</string>
+    <string name="lock_turn_off">Turn off PIN lock</string>
+    <string name="lock_change_pin">Change PIN</string>
+    <string name="lock_fingerprint_switch">Unlock with fingerprint</string>
+    <string name="lock_fingerprint_hint">You can also use the phone\'s own screen lock. That is also the way in if you forget the PIN.</string>
+    <string name="lock_enter_pin">Enter your PIN</string>
+    <string name="lock_enter_current">Enter your current PIN</string>
+    <string name="lock_choose_pin">Choose a 4-digit PIN</string>
+    <string name="lock_confirm_pin">Enter the same PIN again</string>
+    <string name="lock_pins_differ">The two PINs were different. Try again.</string>
+    <string name="lock_wrong_pin_simple">Wrong PIN</string>
+    <plurals name="lock_wrong_pin">
+        <item quantity="one">Wrong PIN. %1$d try left.</item>
+        <item quantity="other">Wrong PIN. %1$d tries left.</item>
+    </plurals>
+    <plurals name="lock_wait">
+        <item quantity="one">Too many tries. Wait %1$d second.</item>
+        <item quantity="other">Too many tries. Wait %1$d seconds.</item>
+    </plurals>
+    <string name="lock_use_fingerprint">Use fingerprint</string>
+    <string name="lock_forgot_hint">Forgot the PIN? Tap the fingerprint button and use the phone\'s own lock.</string>
+    <string name="lock_delete_digit">Delete digit</string>
+    <string name="lock_digits_entered">Digits entered: %1$d of %2$d</string>
+    <string name="lock_prompt_title">Unlock KwentaKo</string>
+    <string name="lock_prompt_subtitle">Use your fingerprint or the phone\'s screen lock</string>
+
+    <!-- Language & currency -->
+    <string name="settings_language">Language</string>
+    <string name="settings_language_value">English</string>
+    <string name="settings_currency">Currency</string>
+    <string name="settings_currency_value">Philippine Peso (₱)</string>
+    <string name="settings_language_hint">The app is ready for Filipino / Tagalog; the translation can be added later.</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Single-colour icon for Android 13+ themed icons: coin ring and K only (the system tints it). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+        android:pathData="M54,24a30,30 0,1 1,0 60a30,30 0,1 1,0 -60z M54,28.2a25.8,25.8 0,1 0,0 51.6a25.8,25.8 0,1 0,0 -51.6z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M42.5,40H49V68H42.5Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M49,50L58.1,40H65.9L49,59.5Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M50.7,57.6L54.4,52.9L66.5,68H58.9Z" />
+</vector>

@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Screen text. Keep words simple: the main user is a store owner, not a tech person.
+     To add Filipino/Tagalog later, copy this file and strings.xml into res/values-tl/. -->
+<resources>
+    <!-- Common actions -->
+    <string name="action_add_customer">Add customer</string>
+    <string name="action_add_expense">Add Expense</string>
+    <string name="action_add_item">Add item</string>
+    <string name="action_add_line">Add another item</string>
+    <string name="action_add_payment">Add Payment</string>
+    <string name="action_add_supplier">Add supplier</string>
+    <string name="action_add_unit">Add another unit</string>
+    <string name="action_adjust_stock">Adjust stock</string>
+    <string name="action_archive">Archive</string>
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_fully_paid">Fully paid</string>
+    <string name="action_manage">Manage</string>
+    <string name="action_move_down">Move down</string>
+    <string name="action_move_up">Move up</string>
+    <string name="action_new_purchase">New Purchase</string>
+    <string name="action_new_sale">New Sale</string>
+    <string name="action_next">Next</string>
+    <string name="action_ok">OK</string>
+    <string name="action_pay_supplier">Pay Supplier</string>
+    <string name="action_receive_payment">Receive Payment</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_rename">Rename</string>
+    <string name="action_save">Save</string>
+    <string name="action_save_continue">Save and continue</string>
+    <string name="action_skip">Skip for now</string>
+    <string name="action_unarchive">Show again</string>
+    <string name="action_undo">UNDO</string>
+
+    <!-- Common words -->
+    <string name="balance">Balance</string>
+    <string name="paid">Paid</string>
+    <string name="total">Total</string>
+    <string name="already_paid">Already paid</string>
+    <string name="overdue">Overdue</string>
+    <string name="low_stock">Low stock</string>
+    <string name="date_none">Not set</string>
+    <string name="search_hint">Search</string>
+    <string name="search_no_results">Nothing found</string>
+    <string name="archived_suffix">(archived)</string>
+    <string name="walk_in_customer">Walk-in customer</string>
+    <string name="sales">Sales</string>
+    <string name="purchases">Purchases</string>
+    <string name="qty_with_unit">%1$s %2$s</string>
+    <string name="stock_split">%1$s × %2$s + %3$s %4$s</string>
+    <string name="stock_whole_units">%1$s × %2$s</string>
+    <string name="unit_name_sized">%1$s %2$s%3$s</string>
+    <string name="default_base_unit">kg</string>
+    <string name="default_big_unit">Sack</string>
+    <string name="name_with_count">%1$s (%2$d×)</string>
+    <string name="due_on">Due %1$s</string>
+    <string name="unpaid_since">Unpaid since %1$s</string>
+
+    <!-- Status -->
+    <string name="status_paid">Paid</string>
+    <string name="status_partial">Partial</string>
+    <string name="status_unpaid">Unpaid</string>
+    <string name="status_utang">Utang</string>
+
+    <!-- Form fields -->
+    <string name="field_address">Address</string>
+    <string name="field_amount">Amount</string>
+    <string name="field_amount_paid">Amount paid</string>
+    <string name="field_amount_paid_now">Amount paid now</string>
+    <string name="field_base_unit">Base unit (e.g. kg)</string>
+    <string name="field_category">Category</string>
+    <string name="field_conversion">Unit size</string>
+    <string name="field_conversion_hint">How many %1$s in this unit?</string>
+    <string name="field_cost_each">Cost each</string>
+    <string name="field_custom_name">Name</string>
+    <string name="field_customer">Customer</string>
+    <string name="field_date">Date</string>
+    <string name="field_delivery_fee">Delivery fee charged</string>
+    <string name="field_due_date">Due date</string>
+    <string name="field_interval">Repeat interval</string>
+    <string name="field_item">Item</string>
+    <string name="field_item_category">Group (optional)</string>
+    <string name="field_lines">Items</string>
+    <string name="field_name">Name</string>
+    <string name="field_note">Note (optional)</string>
+    <string name="field_payment_method">Paid with</string>
+    <string name="field_phone">Phone</string>
+    <string name="field_price">Price</string>
+    <string name="field_price_each">Price each</string>
+    <string name="field_quantity">Quantity</string>
+    <string name="field_quantity_change">Quantity</string>
+    <string name="field_recurring_interval">How often</string>
+    <string name="field_supplier">Supplier</string>
+    <string name="field_threshold">Warn me when stock is at or below</string>
+    <string name="field_title">Title</string>
+    <string name="field_unit">Unit</string>
+    <string name="field_unit_name">Unit name (e.g. Sack 50kg)</string>
+
+    <!-- Errors and warnings -->
+    <string name="error_required">Please fill in: %1$s</string>
+    <string name="error_must_be_positive">%1$s must be more than zero</string>
+    <string name="error_not_negative">%1$s cannot be below zero</string>
+    <string name="error_overpayment">That is more than the balance (%1$s)</string>
+    <string name="error_payments_exceed_total">Already paid %1$s, which is more than the new total</string>
+    <string name="error_duplicate">That name is already used</string>
+    <string name="error_duplicate_archived">That name is already used by an archived one. Show it again instead.</string>
+    <string name="error_not_found">This record no longer exists</string>
+    <string name="error_unit_mismatch">That unit does not belong to the item</string>
+    <string name="error_in_use">It is still used by saved records. Archive it instead.</string>
+    <string name="error_nothing_to_pay">Nothing left to pay</string>
+    <string name="error_pick_item">Please choose an item for every line</string>
+    <string name="error_pick_supplier">Please choose a supplier</string>
+    <string name="error_utang_needs_customer">Choose a customer to record utang</string>
+    <string name="warning_negative_stock">Note: %1$s stock is now below zero (%2$s)</string>
+
+    <!-- Messages -->
+    <string name="msg_saved">Saved</string>
+    <string name="msg_deleted">Deleted</string>
+    <string name="msg_payment_saved">Payment saved</string>
+    <string name="msg_payment_deleted">Payment deleted</string>
+    <string name="msg_sale_deleted">Sale deleted</string>
+    <string name="msg_purchase_deleted">Purchase deleted</string>
+    <string name="msg_expense_saved">Expense saved: %1$s</string>
+    <string name="msg_expense_deleted">Expense deleted</string>
+    <string name="msg_item_archived">Item archived</string>
+    <string name="msg_party_archived">Archived. Their records are kept.</string>
+    <string name="msg_stock_adjusted">Stock updated</string>
+    <string name="msg_category_archived">%1$s hidden from the list</string>
+
+    <!-- Date ranges and filters -->
+    <string name="range_today">Today</string>
+    <string name="range_this_week">This week</string>
+    <string name="range_this_month">This month</string>
+    <string name="range_last_month">Last month</string>
+    <string name="range_this_year">This year</string>
+    <string name="range_all">All time</string>
+    <string name="filter_all">All</string>
+    <string name="filter_overdue">Overdue</string>
+    <string name="filter_due_week">Due within 7 days</string>
+    <string name="filter_item">Item</string>
+    <string name="filter_all_items">All items</string>
+    <string name="sort_overdue_first">Due date first</string>
+    <string name="sort_oldest">Oldest first</string>
+    <string name="sort_biggest">Biggest first</string>
+
+    <!-- Pickers -->
+    <string name="pick_item">Choose item</string>
+    <string name="pick_supplier">Choose supplier</string>
+    <string name="picker_add_new">+ Add \"%1$s\"</string>
+    <string name="picker_empty">Nothing here yet. Type a name to add one.</string>
+
+    <!-- Home -->
+    <string name="home_today_sales">Today\'s sales</string>
+    <string name="home_to_receive">Money to receive</string>
+    <string name="home_to_pay">Money to pay</string>
+    <string name="home_month_expenses">Expenses this month</string>
+    <string name="home_overdue">Due or overdue</string>
+    <string name="home_owes_you">%1$s owes you (due %2$s)</string>
+    <string name="home_you_owe">You owe %1$s (due %2$s)</string>
+    <string name="home_low_stock">Running low</string>
+    <string name="home_money_title">Money</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_sales">Sales</string>
+    <string name="tab_expenses">Expenses</string>
+    <string name="tab_more">More</string>
+    <string name="more_title">More</string>
+    <string name="more_items_hint">Stock, prices and units</string>
+    <string name="more_customers_hint">People who buy from you</string>
+    <string name="more_suppliers_hint">People you buy from</string>
+    <string name="more_balances_hint">Who owes you, whom you owe</string>
+    <string name="more_reports_hint">Profit, charts, PDF and CSV</string>
+    <string name="more_settings_hint">Colors, reminders, backup, lock</string>
+    <string name="home_today_profit_value">Profit today: %1$s</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_business_name">Business name</string>
+    <string name="onboarding_item_title">Your first item</string>
+    <string name="onboarding_item_body">For example rice. You can add more items later.</string>
+    <string name="onboarding_big_unit">Big unit name</string>
+    <string name="onboarding_big_unit_size">How many %1$s in one?</string>
+    <string name="onboarding_buy_per_big">Buying price per %1$s</string>
+    <string name="onboarding_sell_per_big">Selling price per %1$s</string>
+    <string name="onboarding_sell_per_base">Selling price per %1$s</string>
+    <string name="onboarding_opening_stock">%1$s in stock now</string>
+    <string name="onboarding_done_title">All set!</string>
+    <string name="onboarding_done_body">You can now record sales, purchases, payments and expenses.</string>
+    <string name="onboarding_start">Start using KwentaKo</string>
+    <string name="onboarding_review_categories">Review expense categories</string>
+
+    <!-- Items -->
+    <string name="items_title">Items</string>
+    <string name="items_empty_title">No items yet</string>
+    <string name="items_empty_hint">Add what you sell, like rice, with its sack and kilo prices.</string>
+    <string name="item_new_title">New item</string>
+    <string name="item_edit_title">Edit item</string>
+    <string name="item_name_hint">Item name (e.g. Dinorado Rice)</string>
+    <string name="item_base_unit_hint">Stock is counted in the base unit. Each selling unit says how many base units it holds.</string>
+    <string name="item_opening_stock">Stock you have now</string>
+    <string name="item_stock">In stock</string>
+    <string name="item_total_in_base">Total</string>
+    <string name="item_avg_cost">Average cost per %1$s</string>
+    <string name="item_units_prices">Units and prices</string>
+    <string name="item_buy_price">Buying price</string>
+    <string name="item_sell_price">Selling price</string>
+    <string name="item_price_history">Buying price history</string>
+    <string name="price_history_row">%1$s · %2$s · %3$s</string>
+    <string name="item_movements">Stock history</string>
+    <string name="item_archive_confirm">Hide this item from lists? Its history is kept.</string>
+    <string name="in_stock">In stock: %1$s</string>
+    <string name="adjust_add">Add</string>
+    <string name="adjust_remove">Remove</string>
+    <string name="reason_damaged">Damaged</string>
+    <string name="reason_spillage">Spilled</string>
+    <string name="reason_count">Recount</string>
+    <string name="reason_other">Other</string>
+    <string name="movement_purchase">Bought</string>
+    <string name="movement_sale">Sold</string>
+    <string name="movement_adjustment">Adjusted</string>
+    <string name="movement_edit">Edited</string>
+    <string name="movement_delete">Deleted</string>
+
+    <!-- Sales and purchases -->
+    <string name="sale_title">Sale</string>
+    <string name="sale_new_title">New Sale</string>
+    <string name="sale_edit_title">Edit Sale</string>
+    <string name="purchase_title">Purchase</string>
+    <string name="purchase_new_title">New Purchase</string>
+    <string name="purchase_edit_title">Edit Purchase</string>
+    <string name="editor_no_items">Add an item first, then come back here.</string>
+    <string name="editor_payments_hint">To change payments, use the payment list on the sale or purchase.</string>
+    <string name="line_total">Line total</string>
+    <string name="line_detail">%1$s × %2$s @ %3$s</string>
+    <string name="profit_hint">Cost %1$s · Profit %2$s (%3$d%%)</string>
+    <string name="gross_profit">Profit on items</string>
+    <string name="payment_history">Payments</string>
+    <string name="txn_deleted">This record was deleted.</string>
+    <string name="sale_delete_confirm">Delete this sale? The items go back to stock.</string>
+    <string name="purchase_delete_confirm">Delete this purchase? The items are removed from stock.</string>
+    <string name="net_delivery_cost">Delivery cost (after fee)</string>
+    <string name="pickup_cost">Pickup cost</string>
+    <string name="transactions_title">Sales &amp; purchases</string>
+    <string name="history_empty_title">No transactions here</string>
+    <string name="history_empty_hint">Try a different date range or filter.</string>
+
+    <!-- Payments -->
+    <string name="pay_full_balance">Pay full balance</string>
+    <string name="payment_apply_to">Apply payment to</string>
+    <string name="payment_oldest_first">Oldest unpaid first</string>
+    <string name="payment_cash">Cash</string>
+    <string name="payment_gcash">GCash</string>
+    <string name="payment_other">Other</string>
+
+    <!-- Customers, suppliers, balances -->
+    <string name="customers_title">Customers</string>
+    <string name="suppliers_title">Suppliers</string>
+    <string name="customers_empty_title">No customers yet</string>
+    <string name="customers_empty_hint">Add regular customers so you can track their utang.</string>
+    <string name="suppliers_empty_title">No suppliers yet</string>
+    <string name="suppliers_empty_hint">Add the people you buy from.</string>
+    <string name="party_owes_you">Owes you</string>
+    <string name="party_you_owe">You owe</string>
+    <string name="party_total_bought">Total bought</string>
+    <string name="party_total_purchased">Total purchased</string>
+    <string name="party_total_paid">Total paid</string>
+    <string name="party_no_txns">No transactions yet.</string>
+    <string name="party_remove_confirm">Remove? If there are records, they are kept and this name is only hidden.</string>
+    <string name="balances_title">Utang / Balances</string>
+    <string name="tab_to_receive">To Receive</string>
+    <string name="tab_to_pay">To Pay</string>
+    <string name="balances_empty_title">All paid up!</string>
+    <string name="balances_empty_hint">Nobody has a balance here.</string>
+
+    <!-- Expenses -->
+    <string name="expenses_title">Expenses</string>
+    <string name="expense_new_title">Add Expense</string>
+    <string name="expense_edit_title">Edit Expense</string>
+    <string name="expense_name_hint">What was it for? (e.g. Ice for delivery)</string>
+    <string name="expense_repeats">Repeats</string>
+    <string name="interval_weekly">Every week</string>
+    <string name="interval_monthly">Every month</string>
+    <string name="new_category">New category</string>
+    <string name="new_category_name">Category name</string>
+    <string name="more_options">More options</string>
+    <string name="attach_receipt">Attach receipt photo</string>
+    <string name="receipt_attached">Receipt attached (change)</string>
+    <string name="remove_receipt">Remove receipt photo</string>
+    <string name="expenses_by_category">By category</string>
+    <string name="expenses_tap_category">Tap a category to see what is inside.</string>
+    <string name="expenses_empty_title">No expenses here</string>
+    <string name="expenses_empty_hint">Record rent, bills, sacks, snacks… anything you spend on the business.</string>
+    <string name="categories_title">Expense categories</string>
+    <string name="categories_hint">Use the arrows to change the order. Archived categories are hidden but their expenses stay in reports.</string>
+    <string name="categories_archived">Archived</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_business">Business</string>
+    <string name="settings_low_stock_default">Default low-stock warning for new items</string>
+    <string name="settings_display">Display</string>
+    <string name="settings_theme">Light or dark</string>
+    <string name="settings_large_text">Large text</string>
+    <string name="settings_costs">Costs</string>
+    <string name="settings_include_transport">Include transport cost in item cost</string>
+    <string name="settings_include_transport_hint">ON: pickup costs are added to the cost of the items bought, so profit per sale is more exact. OFF: transport is shown as a separate expense.</string>
+    <string name="allocation_by_value">Split by value</string>
+    <string name="allocation_by_quantity">Split by quantity</string>
+    <string name="settings_about">About</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_developer">Developer</string>
+    <string name="developer_name" translatable="false">Jee</string>
+    <string name="settings_color_theme">Colors</string>
+    <string name="color_theme_palay">Palay Green</string>
+    <string name="color_theme_bigas">Bigas Gold</string>
+    <string name="color_theme_dagat">Dagat Blue</string>
+    <string name="color_theme_ube">Ube Purple</string>
+    <string name="color_theme_high_contrast">High Contrast (easiest to read)</string>
+    <string name="theme_selected">Selected</string>
+    <string name="theme_system">Same as phone</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+</resources>

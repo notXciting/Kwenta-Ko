@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Reminders, notifications and the customer "Send reminder" message. -->
+<resources>
+    <string name="channel_description">Reminders from KwentaKo</string>
+
+    <!-- Notifications -->
+    <string name="notice_customer_title">%1$s owes %2$s</string>
+    <string name="notice_supplier_title">Pay %1$s %2$s</string>
+    <string name="notice_due_tomorrow">Due tomorrow</string>
+    <string name="notice_due_today">Due today</string>
+    <string name="notice_overdue_since">Overdue since %1$s</string>
+    <plurals name="notice_low_stock_title">
+        <item quantity="one">%1$d item is running low</item>
+        <item quantity="other">%1$d items are running low</item>
+    </plurals>
+    <string name="notice_low_stock_item">%1$s (%2$s %3$s)</string>
+    <string name="notice_recurring_today">%1$s is due today. Add it?</string>
+    <string name="notice_recurring_tomorrow">%1$s is due tomorrow. Add it?</string>
+    <string name="notice_recurring_overdue">%1$s was due on %2$s. Add it?</string>
+    <string name="notice_recurring_body">Last time: %1$s. Tap to check and save.</string>
+    <string name="notice_add_it">Add it</string>
+    <string name="notice_end_of_day_title">Anything else today?</string>
+    <string name="notice_end_of_day_body">Log today\'s expenses, including gas, so your records stay complete.</string>
+
+    <!-- Settings and Home -->
+    <string name="settings_reminders">Reminders</string>
+    <string name="settings_reminders_on">Daily reminders</string>
+    <string name="settings_reminders_hint">Once a day: who owes you or whom you owe (from 1 day before the due date), bills that repeat, and low stock.</string>
+    <string name="settings_reminder_time">Reminder time</string>
+    <string name="action_change_time">Change time</string>
+    <string name="settings_end_of_day">Evening reminder to log the day</string>
+    <string name="action_turn_on_notifications">Turn on notifications</string>
+    <string name="reminders_off_title">Reminders are off</string>
+    <string name="reminders_off_body">Notifications are blocked, so KwentaKo cannot remind you about utang and due bills. Tap to turn them on.</string>
+
+    <!-- Send reminder to a customer -->
+    <string name="action_send_reminder">Send reminder</string>
+    <string name="reminder_via_sms">Text message</string>
+    <string name="reminder_via_other">Messenger / Viber / other</string>
+    <string name="reminder_our_store">our store</string>
+    <string name="reminder_due_part">, due on %1$s</string>
+    <string name="reminder_message">Hi %1$s! This is a friendly reminder from %2$s. Your balance is %3$s%4$s. Thank you very much!</string>
+</resources>

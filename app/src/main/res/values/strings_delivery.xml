@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Delivery and pickup costs: expenses (like gas) linked to a sale or purchase. -->
+<resources>
+    <string name="category_gas">Gas</string>
+    <string name="action_add_delivery_cost">Add delivery cost</string>
+    <string name="action_add_pickup_cost">Add pickup cost</string>
+    <string name="delivery_title">Delivery</string>
+    <string name="pickup_title">Pickup</string>
+    <string name="expense_link_title">Was this for a delivery or a pickup?</string>
+    <string name="expense_link_none">No</string>
+    <string name="expense_link_delivery">Delivery</string>
+    <string name="expense_link_pickup">Pickup</string>
+    <string name="expense_link_which_sale">Which sale was delivered?</string>
+    <string name="expense_link_which_purchase">Which purchase was picked up?</string>
+    <string name="expense_link_choose">Choose</string>
+    <string name="filter_delivery_pickup">Deliveries &amp; pickups</string>
+    <string name="home_transport_part">For deliveries &amp; pickups: %1$s</string>
+    <string name="report_transport_costs">Delivery &amp; pickup costs</string>
+    <string name="report_purchases_col">Purchases</string>
+    <string name="report_sales_col">Sales</string>
+    <string name="report_times_col">Times</string>
+</resources>
