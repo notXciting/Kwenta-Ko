@@ -159,8 +159,8 @@ fun HomeScreen(nav: NavController, vm: HomeViewModel = hiltViewModel()) {
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            item(key = 0) { Box(Modifier.animateItem().staggerIn(stagger, 0)) { TodayHero(s, onClick = { nav.navigate(Routes.TRANSACTIONS) }) } }
-            item(key = 1) { Box(Modifier.animateItem().staggerIn(stagger, 1)) {
+            item(key = 0) { Box(Modifier.animateItem(fadeInSpec = null).staggerIn(stagger, 0)) { TodayHero(s, onClick = { nav.navigate(Routes.TRANSACTIONS) }) } }
+            item(key = 1) { Box(Modifier.animateItem(fadeInSpec = null).staggerIn(stagger, 1)) {
                 TileGrid(
                     listOf(
                         Tile(R.string.action_new_sale, Icons.Default.PointOfSale) { nav.navigate(Routes.newTxn(TxnMode.SALE)) },
@@ -170,12 +170,12 @@ fun HomeScreen(nav: NavController, vm: HomeViewModel = hiltViewModel()) {
                     )
                 )
             } }
-            if (prefs?.first == true && prefs?.second == true && !access.allowed) item(key = 2) { Box(Modifier.animateItem().staggerIn(stagger, 2)) {
+            if (prefs?.first == true && prefs?.second == true && !access.allowed) item(key = 2) { Box(Modifier.animateItem(fadeInSpec = null).staggerIn(stagger, 2)) {
                 AlertCard(Icons.Default.NotificationsOff, stringResource(R.string.reminders_off_title), stringResource(R.string.reminders_off_body)) {
                     nav.navigate(Routes.SETTINGS)
                 }
             } }
-            item(key = 3) { Box(Modifier.animateItem().staggerIn(stagger, 3)) {
+            item(key = 3) { Box(Modifier.animateItem(fadeInSpec = null).staggerIn(stagger, 3)) {
                 SectionCard(title = stringResource(R.string.home_money_title)) {
                     MoneyRow(Icons.AutoMirrored.Filled.CallReceived, stringResource(R.string.home_to_receive), money(s.toReceive), MaterialTheme.colorScheme.primary) {
                         nav.navigate(Routes.balances(PartyKind.CUSTOMER))
@@ -186,13 +186,13 @@ fun HomeScreen(nav: NavController, vm: HomeViewModel = hiltViewModel()) {
                     }
                 }
             } }
-            item(key = 4) { Box(Modifier.animateItem().staggerIn(stagger, 4)) {
+            item(key = 4) { Box(Modifier.animateItem(fadeInSpec = null).staggerIn(stagger, 4)) {
                 StatCard(
                     stringResource(R.string.home_month_expenses), money(s.monthExpenses.total),
                     sub = stringResource(R.string.home_transport_part, money(s.monthExpenses.transportPart)),
                 ) { nav.navigate(Routes.EXPENSES) }
             } }
-            if (s.overdueCustomers.isNotEmpty() || s.overdueSuppliers.isNotEmpty()) item(key = 5) { Box(Modifier.animateItem().staggerIn(stagger, 5)) {
+            if (s.overdueCustomers.isNotEmpty() || s.overdueSuppliers.isNotEmpty()) item(key = 5) { Box(Modifier.animateItem(fadeInSpec = null).staggerIn(stagger, 5)) {
                 SectionCard(title = stringResource(R.string.home_overdue)) {
                     s.overdueCustomers.take(5).forEach { c ->
                         InfoRow(stringResource(R.string.home_owes_you, c.name, c.earliestDueDate!!.display()), money(c.outstanding), valueColor = MaterialTheme.colorScheme.primary)
@@ -202,7 +202,7 @@ fun HomeScreen(nav: NavController, vm: HomeViewModel = hiltViewModel()) {
                     }
                 }
             } }
-            if (s.lowStock.isNotEmpty()) item(key = 6) { Box(Modifier.animateItem().staggerIn(stagger, 6)) {
+            if (s.lowStock.isNotEmpty()) item(key = 6) { Box(Modifier.animateItem(fadeInSpec = null).staggerIn(stagger, 6)) {
                 SectionCard(title = stringResource(R.string.home_low_stock), onClick = { nav.navigate(Routes.ITEMS) }) {
                     s.lowStock.take(6).forEach { item ->
                         InfoRow(item.name, stringResource(R.string.qty_with_unit, formatQty(item.currentStock), item.baseUnit), valueColor = MaterialTheme.colorScheme.error)

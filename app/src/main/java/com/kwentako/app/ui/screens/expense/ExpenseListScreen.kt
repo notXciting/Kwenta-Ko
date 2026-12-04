@@ -154,7 +154,7 @@ fun ExpenseListScreen(
                     actionLabel = stringResource(R.string.action_add_expense), onAction = onAdd)
             }
             items(list.orEmpty(), key = { it.expense.id }) { row ->
-                SectionCard(modifier = Modifier.animateItem(), onClick = { onOpen(row.expense.id) }) {
+                SectionCard(modifier = Modifier.animateItem(fadeInSpec = null), onClick = { onOpen(row.expense.id) }) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
                             Text(row.expense.name, style = MaterialTheme.typography.titleMedium)

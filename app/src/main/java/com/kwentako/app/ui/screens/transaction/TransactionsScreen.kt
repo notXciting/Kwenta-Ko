@@ -171,7 +171,7 @@ fun TransactionsScreen(
                 EmptyState(Icons.AutoMirrored.Filled.ReceiptLong, stringResource(R.string.history_empty_title), stringResource(R.string.history_empty_hint))
             }
             items(list.orEmpty(), key = { "${it.mode}-${it.id}" }) { row ->
-                SectionCard(modifier = Modifier.animateItem(), onClick = { onOpen(row.mode, row.id) }) {
+                SectionCard(modifier = Modifier.animateItem(fadeInSpec = null), onClick = { onOpen(row.mode, row.id) }) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
                             Text(row.name ?: stringResource(R.string.walk_in_customer), style = MaterialTheme.typography.titleMedium)

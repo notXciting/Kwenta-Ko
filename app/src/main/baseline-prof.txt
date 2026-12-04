@@ -1,0 +1,6 @@
+# Startup/runtime profile for KwentaKo's own code. ART compiles these methods ahead of time
+# (installed by androidx.profileinstaller, also for APKs installed outside the Play Store),
+# so screens and animations run as compiled code instead of being interpreted on first use.
+# The Compose, Room and Navigation libraries ship their own profiles, which are merged in too.
+Lcom/kwentako/app/**;
+HSPLcom/kwentako/app/**;->**(**)**

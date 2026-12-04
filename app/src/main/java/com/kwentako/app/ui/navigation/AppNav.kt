@@ -10,7 +10,11 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
@@ -21,7 +25,6 @@ import androidx.navigation.NavBackStackEntry
 import com.kwentako.app.ui.components.Motion
 import com.kwentako.app.ui.components.withTapFeedback
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
@@ -56,7 +59,6 @@ import com.kwentako.app.ui.screens.party.PartyListScreen
 import com.kwentako.app.ui.screens.settings.SettingsScreen
 import com.kwentako.app.ui.screens.more.MoreScreen
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ReceiptLong
 import androidx.compose.material.icons.filled.Home
@@ -67,7 +69,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -154,23 +155,37 @@ fun KwentaKoRoot(
     val current by nav.currentBackStackEntryAsState()
     val route = current?.destination?.route
     val showBar = route in BottomTab.entries.map { it.route }
-    Scaffold(
-        bottomBar = {
-            // The bar slides away on inner screens (an item, a sale) and back up on the four tabs.
-            AnimatedVisibility(
-                visible = showBar,
-                enter = slideInVertically(Motion.SlideSpring) { it },
-                exit = slideOutVertically(Motion.SlideSpring) { it },
-            ) { BottomBar(route) { tab -> nav.navigateToTab(tab.route) } }
-        },
-        snackbarHost = { SnackbarHost(snackbar) },
-        // Only the bottom bar's own height comes from here; each screen handles the system bars itself.
-        contentWindowInsets = WindowInsets(0),
-    ) { padding ->
-        Box(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) {
-            AppNavHost(nav, startDestination)
-        }
+    // The bottom bar floats over the pages instead of shrinking them: showing or hiding it never
+    // re-measures a page, so nothing jumps or stutters while pages slide. Tab pages leave room for it
+    // themselves (see [TabPage]).
+    Box(Modifier.fillMaxSize()) {
+        AppNavHost(nav, startDestination)
+        AnimatedVisibility(
+            visible = showBar,
+            modifier = Modifier.align(Alignment.BottomCenter),
+            enter = slideInVertically(Motion.BarSpring) { it },
+            exit = slideOutVertically(Motion.BarSpring) { it },
+        ) { BottomBar(route) { tab -> nav.navigateToTab(tab.route) } }
+        SnackbarHost(
+            snackbar,
+            Modifier.align(Alignment.BottomCenter)
+                .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
+                .padding(bottom = if (showBar) BottomBarHeight else 0.dp),
+        )
     }
+}
+
+/** Height of the bottom bar above the phone's navigation bar (Material's standard 80dp). */
+private val BottomBarHeight = 80.dp
+
+/** A tab page: keeps its content (lists, the New Sale button) clear of the floating bottom bar. */
+@Composable
+private fun TabPage(content: @Composable () -> Unit) {
+    Box(
+        Modifier.fillMaxSize()
+            .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
+            .padding(bottom = BottomBarHeight),
+    ) { content() }
 }
 
 /** The four always-visible tabs. Sales shows sales and purchases. */
@@ -232,7 +247,7 @@ private fun AppNavHost(nav: NavHostController, startDestination: String) {
                 },
             )
         }
-        composable(Routes.HOME) { HomeScreen(nav) }
+        composable(Routes.HOME) { TabPage { HomeScreen(nav) } }
         composable(Routes.ITEMS) { ItemListScreen(onBack = back, onOpen = { nav.navigate(Routes.item(it)) }, onAdd = { nav.navigate(Routes.itemEdit()) }) }
         composable(Routes.ITEM, listOf(requiredId)) {
             ItemDetailScreen(onBack = back, onEdit = { nav.navigate(Routes.itemEdit(it)) })
@@ -278,19 +293,21 @@ private fun AppNavHost(nav: NavHostController, startDestination: String) {
             BalancesScreen(onBack = back, onOpen = { kind, id -> nav.navigate(Routes.party(kind, id)) })
         }
         composable(Routes.TRANSACTIONS) {
-            TransactionsScreen(onOpen = { mode, id -> nav.navigate(Routes.detail(mode, id)) }, onNew = { mode -> nav.navigate(Routes.newTxn(mode)) })
+            TabPage { TransactionsScreen(onOpen = { mode, id -> nav.navigate(Routes.detail(mode, id)) }, onNew = { mode -> nav.navigate(Routes.newTxn(mode)) }) }
         }
         composable(Routes.EXPENSE_EDITOR, listOf(optionalId, optionalArg("saleId"), optionalArg("purchaseId"), optionalArg("copyFrom"))) {
             ExpenseEditorScreen(onBack = back, onSaved = back, onManageCategories = { nav.navigate(Routes.CATEGORIES) })
         }
         composable(Routes.EXPENSES) {
-            ExpenseListScreen(
-                onOpen = { nav.navigate(Routes.expenseEditor(it)) },
-                onAdd = { nav.navigate(Routes.expenseEditor()) },
-            )
+            TabPage {
+                ExpenseListScreen(
+                    onOpen = { nav.navigate(Routes.expenseEditor(it)) },
+                    onAdd = { nav.navigate(Routes.expenseEditor()) },
+                )
+            }
         }
         composable(Routes.CATEGORIES) { CategoriesScreen(onBack = back) }
-        composable(Routes.MORE) { MoreScreen(onNavigate = { nav.navigate(it) }) }
+        composable(Routes.MORE) { TabPage { MoreScreen(onNavigate = { nav.navigate(it) }) } }
         composable(Routes.SETTINGS) {
             SettingsScreen(onBack = back, onManageCategories = { nav.navigate(Routes.CATEGORIES) }, onBackup = { nav.navigate(Routes.BACKUP) })
         }
@@ -300,31 +317,27 @@ private fun AppNavHost(nav: NavHostController, startDestination: String) {
 }
 
 /*
- * Page transitions. Opening a screen slides it in from the right over the old one, and Back slides it
- * away to the right (so "deeper" always feels like the same direction; with Android's predictive back
- * the screen follows the finger). Switching between the bottom tabs is a quick fade, because tabs are
- * side by side, not deeper.
+ * Page transitions, built for a steady 60 fps even on budget phones.
+ *
+ * Opening a screen slides it in from the right edge over the current one, which drifts a little to the
+ * left (parallax); Back plays it in reverse, and Android's predictive back gesture lets the finger drive
+ * it. These are pure translations: the graphics chip just moves two finished pictures, so no page is
+ * redrawn per frame. Fading a whole page, by contrast, forces it to be repainted into a separate buffer
+ * every frame, which is what made the earlier transitions stutter. Switching tabs is a quick cross-fade
+ * that is over in a few frames, since tabs sit side by side rather than deeper.
  */
 private val NavBackStackEntry.isTab get() = BottomTab.entries.any { it.route == destination.route }
 
 private fun AnimatedContentTransitionScope<NavBackStackEntry>.isTabSwitch() = initialState.isTab && targetState.isTab
 
-private fun tabEnter(): EnterTransition =
-    fadeIn(tween(210, delayMillis = 60, easing = Motion.Decelerate)) +
-        scaleIn(spring(dampingRatio = 1f, stiffness = 500f), initialScale = 0.96f)
+private fun tabEnter(): EnterTransition = fadeIn(tween(Motion.TAB_FADE, easing = LinearEasing))
 
-private fun tabExit(): ExitTransition = fadeOut(tween(90, easing = Motion.Accelerate))
+private fun tabExit(): ExitTransition = fadeOut(tween(Motion.TAB_FADE, easing = LinearEasing))
 
-// Shared axis: the new screen glides in from the right on a spring while the old one eases a little to
-// the left and dims; Back plays the same motion in reverse.
-private fun forwardEnter(): EnterTransition =
-    slideInHorizontally(Motion.SlideSpring) { it / 4 } + fadeIn(tween(Motion.MEDIUM - 60, easing = Motion.Decelerate))
+private fun forwardEnter(): EnterTransition = slideInHorizontally(Motion.PageSlide) { it }
 
-private fun forwardExit(): ExitTransition =
-    slideOutHorizontally(Motion.SlideSpring) { -it / 12 } + fadeOut(tween(Motion.MEDIUM, easing = Motion.Accelerate), targetAlpha = 0.3f)
+private fun forwardExit(): ExitTransition = slideOutHorizontally(Motion.PageSlide) { -it / 4 }
 
-private fun backEnter(): EnterTransition =
-    slideInHorizontally(Motion.SlideSpring) { -it / 12 } + fadeIn(tween(Motion.MEDIUM, easing = Motion.Decelerate), initialAlpha = 0.3f)
+private fun backEnter(): EnterTransition = slideInHorizontally(Motion.PageSlide) { -it / 4 }
 
-private fun backExit(): ExitTransition =
-    slideOutHorizontally(Motion.SlideSpring) { it / 4 } + fadeOut(tween(Motion.MEDIUM - 100, delayMillis = 40, easing = Motion.Accelerate))
+private fun backExit(): ExitTransition = slideOutHorizontally(Motion.PageSlide) { it }

@@ -62,6 +62,15 @@ object Motion {
      * makes motion feel fluid rather than scripted.
      */
     val SlideSpring = spring(dampingRatio = 1f, stiffness = 420f, visibilityThreshold = IntOffset.VisibilityThreshold)
+
+    /**
+     * Page slide: a fixed 320 ms with Material's "emphasized decelerate" curve. A full-width slide on a
+     * soft spring spends many frames creeping the last few pixels, which reads as lag; this one moves
+     * quickly and lands cleanly.
+     */
+    val PageSlide = tween<IntOffset>(320, easing = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f))
+    val BarSpring = spring(dampingRatio = 1f, stiffness = 700f, visibilityThreshold = IntOffset.VisibilityThreshold)
+    const val TAB_FADE = 120
     val PressSpring = spring<Float>(dampingRatio = 0.6f, stiffness = 900f)
     val ReleaseSpring = spring<Float>(dampingRatio = 0.45f, stiffness = 380f)
     val SizeSpring = spring(dampingRatio = 1f, stiffness = 500f, visibilityThreshold = IntSize.VisibilityThreshold)

@@ -78,7 +78,7 @@ fun ItemListScreen(onBack: () -> Unit, onOpen: (Long) -> Unit, onAdd: () -> Unit
             } else {
                 LazyColumn(contentPadding = PaddingValues(bottom = 96.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(list, key = { it.item.id }) { row ->
-                        SectionCard(modifier = Modifier.animateItem(), onClick = { onOpen(row.item.id) }) {
+                        SectionCard(modifier = Modifier.animateItem(fadeInSpec = null), onClick = { onOpen(row.item.id) }) {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Text(row.item.name, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
                                 if (row.isLow()) Icon(Icons.Default.Warning, stringResource(R.string.low_stock), tint = MaterialTheme.colorScheme.error)
