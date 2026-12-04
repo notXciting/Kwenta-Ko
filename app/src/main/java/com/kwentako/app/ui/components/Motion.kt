@@ -29,7 +29,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
-import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.animation.core.VisibilityThreshold
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.Stable
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.Dp
@@ -49,17 +55,29 @@ object Motion {
     const val SHORT = 150
     const val MEDIUM = 300
     const val LONG = 450
+
+    /**
+     * Springs instead of fixed-length curves: they start at the finger's speed, settle naturally, and
+     * can be interrupted mid-way (tap Back during a slide and it simply turns around), which is what
+     * makes motion feel fluid rather than scripted.
+     */
+    val SlideSpring = spring(dampingRatio = 1f, stiffness = 420f, visibilityThreshold = IntOffset.VisibilityThreshold)
+    val PressSpring = spring<Float>(dampingRatio = 0.6f, stiffness = 900f)
+    val ReleaseSpring = spring<Float>(dampingRatio = 0.45f, stiffness = 380f)
+    val SizeSpring = spring(dampingRatio = 1f, stiffness = 500f, visibilityThreshold = IntSize.VisibilityThreshold)
 }
 
 /** Shrinks a little while the finger is down and springs back on release, like a real button. */
 fun Modifier.pressScale(interaction: InteractionSource, pressedScale: Float = 0.96f): Modifier = composed {
     val pressed by interaction.collectIsPressedAsState()
-    val scale by animateFloatAsState(
+    val scale = animateFloatAsState(
         targetValue = if (pressed) pressedScale else 1f,
-        animationSpec = spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMediumLow),
+        // Sinks quickly under the finger, springs back with a small bounce on release.
+        animationSpec = if (pressed) Motion.PressSpring else Motion.ReleaseSpring,
         label = "press",
     )
-    graphicsLayer { scaleX = scale; scaleY = scale }
+    // Read only while drawing: the button is redrawn each frame, never re-laid-out or recomposed.
+    graphicsLayer { scaleX = scale.value; scaleY = scale.value }
 }
 
 /** [onClick] plus a light tap felt through the phone (follows the phone's touch-vibration setting). */
@@ -77,8 +95,8 @@ fun withTapFeedback(onClick: () -> Unit): () -> Unit {
 fun ColumnScope.Expandable(visible: Boolean, spacing: Dp = 12.dp, content: @Composable ColumnScope.() -> Unit) {
     AnimatedVisibility(
         visible = visible,
-        enter = expandVertically(tween(Motion.MEDIUM, easing = Motion.Decelerate)) + fadeIn(tween(Motion.MEDIUM)),
-        exit = shrinkVertically(tween(Motion.SHORT + 50, easing = Motion.Accelerate)) + fadeOut(tween(Motion.SHORT)),
+        enter = expandVertically(Motion.SizeSpring) + fadeIn(tween(Motion.MEDIUM, delayMillis = 40)),
+        exit = shrinkVertically(Motion.SizeSpring) + fadeOut(tween(Motion.SHORT)),
     ) {
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(spacing), content = content)
     }
@@ -87,8 +105,8 @@ fun ColumnScope.Expandable(visible: Boolean, spacing: Dp = 12.dp, content: @Comp
 /** A "show more" arrow that turns to point up while [expanded]. */
 @Composable
 fun ExpandArrow(expanded: Boolean) {
-    val angle by animateFloatAsState(if (expanded) 180f else 0f, tween(Motion.MEDIUM, easing = Motion.Decelerate), label = "arrow")
-    Icon(Icons.Default.ExpandMore, contentDescription = null, modifier = Modifier.rotate(angle))
+    val angle = animateFloatAsState(if (expanded) 180f else 0f, spring(dampingRatio = 0.7f, stiffness = 400f), label = "arrow")
+    Icon(Icons.Default.ExpandMore, contentDescription = null, modifier = Modifier.graphicsLayer { rotationZ = angle.value })
 }
 
 /**
@@ -112,3 +130,34 @@ fun animatedAmount(target: Long): Long {
 
 private fun between(from: Long, to: Long, fraction: Float): Long =
     if (fraction >= 1f) to else from + ((to - from) * fraction.toDouble()).roundToLong()
+
+/**
+ * Lets a screen's blocks rise gently into place one after another the first time the screen opens
+ * (not again when you come back to it, or scroll back up).
+ */
+@Stable
+class Stagger internal constructor(internal val enabled: Boolean) {
+    internal val shown = mutableSetOf<Int>()
+}
+
+@Composable
+fun rememberStagger(): Stagger {
+    var played by rememberSaveable { mutableStateOf(false) }
+    val stagger = remember { Stagger(enabled = !played) }
+    LaunchedEffect(Unit) { played = true }
+    return stagger
+}
+
+/** Block number [index] of the screen: fades in and rises 20dp, a little after the one above it. */
+fun Modifier.staggerIn(stagger: Stagger, index: Int): Modifier = composed {
+    val animate = remember { stagger.enabled && stagger.shown.add(index) }
+    val progress = remember { Animatable(if (animate) 0f else 1f) }
+    val rise = with(LocalDensity.current) { 20.dp.toPx() }
+    LaunchedEffect(Unit) {
+        if (animate) progress.animateTo(1f, tween(Motion.LONG, delayMillis = 40 * index.coerceAtMost(6), easing = Motion.Decelerate))
+    }
+    graphicsLayer {
+        alpha = progress.value
+        translationY = (1f - progress.value) * rise
+    }
+}

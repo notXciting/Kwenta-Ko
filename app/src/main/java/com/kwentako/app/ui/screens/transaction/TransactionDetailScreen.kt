@@ -325,10 +325,10 @@ fun TransactionDetailScreen(
             onSave = { amount, date, note, _ -> vm.addPayment(amount, date, note) { showPay = false } },
         )
     }
-    vm.receiptPreview?.let { image ->
+    run {
         DocumentPreview(
             title = stringResource(R.string.receipt_preview_title),
-            pages = listOf(image),
+            pages = vm.receiptPreview?.let(::listOf),
             onDismiss = vm::closeReceiptPreview,
             naturalWidth = 340.dp,
         ) {

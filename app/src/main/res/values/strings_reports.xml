@@ -136,8 +136,10 @@
 
     <!-- Language & currency -->
     <string name="settings_language">Language</string>
-    <string name="settings_language_value">English</string>
+    <string name="language_english" translatable="false">English</string>
+    <string name="language_filipino" translatable="false">Filipino (Tagalog)</string>
     <string name="settings_currency">Currency</string>
     <string name="settings_currency_value">Philippine Peso (₱)</string>
-    <string name="settings_language_hint">The app is ready for Filipino / Tagalog; the translation can be added later.</string>
+    <string name="settings_language_hint">Changes all words in the app, receipts and reports. Your records stay the same.</string>
+    <string name="settings_language_confirm">The app will restart to change the language. Your records stay the same.</string>
 </resources>

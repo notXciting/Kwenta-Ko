@@ -79,9 +79,13 @@ com.kwentako.app
 - Try the reminders on the owner's actual phone. Some brands delay background work to save battery.
 - Translate: copy `res/values/strings*.xml` to `res/values-tl/`.
 
+## Translations
+
+English is in `app/src/main/res/values/strings*.xml`; Filipino/Tagalog is in `app/src/main/res/values-b+fil/strings.xml`. When you add or change an English string, add it to the Filipino file too: `TranslationTest` fails if a string is missing or its `%1$s`-style placeholders differ. The chosen language is applied by `util/AppLocale.kt` (in `attachBaseContext` of the app and the activity), so it also covers notifications, receipts and PDF reports.
+
 ## Database migrations
 
-The schemas are exported to `app/schemas/`. Version 2 removed the vehicle tables: `MIGRATION_1_2` keeps every expense (gas that came from vehicles stays linked to its sale or purchase), drops the five vehicle tables, and adds a "Gas" category. `MigrationTest` checks it against the exported schemas. To change the schema:
+The schemas are exported to `app/schemas/`. Version 2 removed the vehicle tables: `MIGRATION_1_2` keeps every expense (gas that came from vehicles stays linked to its sale or purchase), drops the five vehicle tables, and adds a "Gas" category. Version 3 changes no tables: `MIGRATION_2_3` moves Gas and Transport to the top of the expense categories. `MigrationTest` checks both against the exported schemas. To change the schema:
 
 1. Increase `KwentaKoDatabase.VERSION`.
 2. Add a `Migration` in `Migrations.kt`.
@@ -132,7 +136,7 @@ UI tests run on the JVM with Robolectric (`app/src/test/.../ui/UiFlowTest.kt` an
 Four buttons are always at the bottom: **Home**, **Sales** (sales and purchases, with a big New Sale button), **Expenses**, and **More** (items, customers, suppliers, utang, reports, settings).
 
 ### Gas, deliveries and pickups
-- Record gas like any expense: **Add Expense**, type the amount, choose **Gas**.
+- Record gas like any expense: **Add Expense**, type the amount, choose **Gas**. **Gas** and **Transport** are always the first two categories.
 - If the gas was for a delivery or a pickup, open **More options** and answer **Was this for a delivery or a pickup?** Then choose the sale or purchase.
 - Quicker: open the sale or purchase and tap **Add delivery cost** or **Add pickup cost**. The expense opens already linked, with **Gas** chosen.
 - On a sale, the Delivery box lists those costs and shows them minus the delivery fee you charged.
@@ -174,4 +178,4 @@ Open a sale and tap **Share receipt**. The receipt appears on screen first. Then
 **More → Settings → App lock → Turn on PIN lock.** Choose a 4-digit PIN and enter it twice. KwentaKo then asks for the PIN when it opens, and again if it was in the background for more than 30 seconds. You can also turn on **Unlock with fingerprint**, which allows the phone's own screen lock too. That is also how you get in if you forget the PIN. After 5 wrong tries you have to wait 30 seconds.
 
 ### Settings
-Business name, colors (Palay Green, Bigas Gold, Dagat Blue, Ube Purple, or High Contrast for the easiest reading), light or dark, large text, *Include transport cost in item cost*, and managing expense categories (rename, reorder, archive).
+Business name, **language** (English or Filipino/Tagalog; the app restarts in the new language, and default category names that you never renamed switch language too), colors (Palay Green, Bigas Gold, Dagat Blue, Ube Purple, or High Contrast for the easiest reading), light or dark, large text, *Include transport cost in item cost*, and managing expense categories (rename, reorder, archive).

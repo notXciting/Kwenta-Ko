@@ -61,6 +61,14 @@ class FakeStrings : StringResolver {
         DefaultCategory.FOOD -> "Food/Snacks"
         else -> category.name.lowercase().replaceFirstChar { it.uppercase() }
     }
+
+    override fun defaultCategoryName(category: DefaultCategory, language: com.kwentako.app.util.AppLanguage) =
+        if (language == com.kwentako.app.util.AppLanguage.ENGLISH) defaultCategoryName(category)
+        else when (category) {
+            DefaultCategory.GAS -> "Gas" // the same word in both languages
+            DefaultCategory.RENT -> "Upa"
+            else -> "Fil " + defaultCategoryName(category)
+        }
 }
 
 /** Rice sold by the 50 kg sack or by the kilo; stock is kept in kg. */
@@ -71,7 +79,7 @@ class TestEnv(val db: KwentaKoDatabase) {
     val clock = FixedClock()
     val settings = FakeSettingsRepository()
     val strings = FakeStrings()
-    private val tx = RoomTransactionRunner(db)
+    val tx = RoomTransactionRunner(db)
     private val stock = StockLedger(db.itemDao(), db.stockDao(), clock)
     val transport = ApplyTransportCostUseCase(tx, db.purchaseDao(), db.expenseDao(), stock, settings)
     val sales = RecordSaleUseCase(tx, db.saleDao(), db.customerDao(), db.paymentDao(), stock, clock)

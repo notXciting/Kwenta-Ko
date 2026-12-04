@@ -16,7 +16,7 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Box
-import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.navigation.NavBackStackEntry
 import com.kwentako.app.ui.components.Motion
 import com.kwentako.app.ui.components.withTapFeedback
@@ -159,8 +159,8 @@ fun KwentaKoRoot(
             // The bar slides away on inner screens (an item, a sale) and back up on the four tabs.
             AnimatedVisibility(
                 visible = showBar,
-                enter = slideInVertically(tween(Motion.MEDIUM, easing = Motion.Decelerate)) { it } + fadeIn(tween(Motion.MEDIUM)),
-                exit = slideOutVertically(tween(Motion.SHORT + 50, easing = Motion.Accelerate)) { it } + fadeOut(tween(Motion.SHORT)),
+                enter = slideInVertically(Motion.SlideSpring) { it },
+                exit = slideOutVertically(Motion.SlideSpring) { it },
             ) { BottomBar(route) { tab -> nav.navigateToTab(tab.route) } }
         },
         snackbarHost = { SnackbarHost(snackbar) },
@@ -187,7 +187,7 @@ private fun BottomBar(currentRoute: String?, onSelect: (BottomTab) -> Unit) {
         BottomTab.entries.forEach { tab ->
             val selected = currentRoute == tab.route
             // The chosen tab's icon gives a small springy pop.
-            val iconScale by animateFloatAsState(
+            val iconScale = animateFloatAsState(
                 if (selected) 1.12f else 1f,
                 spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMediumLow),
                 label = "tab-icon",
@@ -195,7 +195,7 @@ private fun BottomBar(currentRoute: String?, onSelect: (BottomTab) -> Unit) {
             NavigationBarItem(
                 selected = selected,
                 onClick = withTapFeedback { onSelect(tab) },
-                icon = { Icon(tab.icon, contentDescription = null, modifier = Modifier.scale(iconScale)) },
+                icon = { Icon(tab.icon, contentDescription = null, modifier = Modifier.graphicsLayer { scaleX = iconScale.value; scaleY = iconScale.value }) },
                 label = { Text(stringResource(tab.label), style = MaterialTheme.typography.labelMedium) },
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -310,18 +310,21 @@ private val NavBackStackEntry.isTab get() = BottomTab.entries.any { it.route == 
 private fun AnimatedContentTransitionScope<NavBackStackEntry>.isTabSwitch() = initialState.isTab && targetState.isTab
 
 private fun tabEnter(): EnterTransition =
-    fadeIn(tween(Motion.MEDIUM - 80, delayMillis = 70)) + scaleIn(tween(Motion.MEDIUM, delayMillis = 70, easing = Motion.Decelerate), initialScale = 0.97f)
+    fadeIn(tween(210, delayMillis = 60, easing = Motion.Decelerate)) +
+        scaleIn(spring(dampingRatio = 1f, stiffness = 500f), initialScale = 0.96f)
 
-private fun tabExit(): ExitTransition = fadeOut(tween(Motion.SHORT - 60))
+private fun tabExit(): ExitTransition = fadeOut(tween(90, easing = Motion.Accelerate))
 
+// Shared axis: the new screen glides in from the right on a spring while the old one eases a little to
+// the left and dims; Back plays the same motion in reverse.
 private fun forwardEnter(): EnterTransition =
-    slideInHorizontally(tween(Motion.MEDIUM + 50, easing = Motion.Decelerate)) { it / 3 } + fadeIn(tween(Motion.MEDIUM))
+    slideInHorizontally(Motion.SlideSpring) { it / 4 } + fadeIn(tween(Motion.MEDIUM - 60, easing = Motion.Decelerate))
 
 private fun forwardExit(): ExitTransition =
-    slideOutHorizontally(tween(Motion.MEDIUM + 50, easing = Motion.Decelerate)) { -it / 10 } + fadeOut(tween(Motion.MEDIUM, easing = Motion.Accelerate), targetAlpha = 0.4f)
+    slideOutHorizontally(Motion.SlideSpring) { -it / 12 } + fadeOut(tween(Motion.MEDIUM, easing = Motion.Accelerate), targetAlpha = 0.3f)
 
 private fun backEnter(): EnterTransition =
-    slideInHorizontally(tween(Motion.MEDIUM, easing = Motion.Decelerate)) { -it / 10 } + fadeIn(tween(Motion.MEDIUM), initialAlpha = 0.4f)
+    slideInHorizontally(Motion.SlideSpring) { -it / 12 } + fadeIn(tween(Motion.MEDIUM, easing = Motion.Decelerate), initialAlpha = 0.3f)
 
 private fun backExit(): ExitTransition =
-    slideOutHorizontally(tween(Motion.MEDIUM, easing = Motion.Accelerate)) { it / 3 } + fadeOut(tween(Motion.SHORT + 50, delayMillis = 60))
+    slideOutHorizontally(Motion.SlideSpring) { it / 4 } + fadeOut(tween(Motion.MEDIUM - 100, delayMillis = 40, easing = Motion.Accelerate))

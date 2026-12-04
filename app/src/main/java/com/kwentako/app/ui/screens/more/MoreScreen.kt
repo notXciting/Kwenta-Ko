@@ -1,5 +1,7 @@
 package com.kwentako.app.ui.screens.more
 
+import com.kwentako.app.ui.components.rememberStagger
+import com.kwentako.app.ui.components.staggerIn
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -52,21 +54,22 @@ fun MoreScreen(onNavigate: (String) -> Unit) {
         MoreEntry(Icons.Default.BarChart, R.string.reports_title, R.string.more_reports_hint, Routes.REPORTS, accent = true),
         MoreEntry(Icons.Default.Settings, R.string.settings_title, R.string.more_settings_hint, Routes.SETTINGS, accent = true),
     )
+    val stagger = rememberStagger()
     Scaffold(topBar = { KTopBar(stringResource(R.string.more_title)) }) { padding ->
         LazyColumn(
             Modifier.fillMaxSize().padding(padding),
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            item { EntryCard(store, onNavigate) }
-            item { EntryCard(app, onNavigate) }
+            item { EntryCard(store, onNavigate, Modifier.staggerIn(stagger, 0)) }
+            item { EntryCard(app, onNavigate, Modifier.staggerIn(stagger, 1)) }
         }
     }
 }
 
 @Composable
-private fun EntryCard(entries: List<MoreEntry>, onNavigate: (String) -> Unit) {
-    SectionCard {
+private fun EntryCard(entries: List<MoreEntry>, onNavigate: (String) -> Unit, modifier: Modifier = Modifier) {
+    SectionCard(modifier) {
         entries.forEachIndexed { i, e ->
             if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             Row(

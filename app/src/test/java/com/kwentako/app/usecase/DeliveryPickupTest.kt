@@ -21,6 +21,8 @@ class DeliveryPickupTest : DbTest() {
     @Test fun gasIsADefaultCategory() = test {
         seedDefaults()
         assertEquals("Gas", db.expenseCategoryDao().getBySystemKey(DefaultCategory.GAS.name)!!.name)
+        // Gas and Transport are the first choices in the category picker.
+        assertEquals(listOf("Gas", "Transport", "Rent"), db.expenseCategoryDao().getActive().take(3).map { it.name })
     }
 
     @Test fun deliveryCostIsLinkedToTheSaleAndCountedOnce() = test {

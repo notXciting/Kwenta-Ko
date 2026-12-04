@@ -281,11 +281,25 @@ class UiFlowTest : DbTest() {
     @Test fun rendersCategories() {
         withData()
         show { CategoriesScreen(onBack = {}, vm = CategoriesViewModel(expenseRepo, env.categories, messenger)) }
-        waitForText("Labor/Salary")
+        waitForText("Gas") // Gas and Transport are first in the list
+        compose.onNodeWithText("Transport").assertExists()
+    }
+
+    private fun settingsVm() = SettingsViewModel(
+        env.settings, env.transport, com.kwentako.app.ui.lock.AppLock(env.settings, env.clock),
+        com.kwentako.app.domain.usecase.ChangeLanguageUseCase(env.tx, env.db.expenseCategoryDao(), env.settings, com.kwentako.app.testutil.FakeStrings()),
+        androidx.test.core.app.ApplicationProvider.getApplicationContext(),
+    )
+
+    @Test fun languageChoicesAreShownInTheirOwnWords() {
+        show { SettingsScreen(onBack = {}, onManageCategories = {}, vm = settingsVm()) }
+        waitForText("Daily reminders")
+        compose.onNodeWithText("Filipino (Tagalog)").performScrollTo().assertExists()
+        compose.onNodeWithText("English").assertExists()
     }
 
     @Test fun rendersSettings() {
-        show { SettingsScreen(onBack = {}, onManageCategories = {}, vm = SettingsViewModel(env.settings, env.transport, com.kwentako.app.ui.lock.AppLock(env.settings, env.clock))) }
+        show { SettingsScreen(onBack = {}, onManageCategories = {}, vm = settingsVm()) }
         waitForText("Daily reminders")
         compose.onNodeWithText("8:00 AM").assertExists()
         compose.onNodeWithText("Evening reminder to log the day").performScrollTo()
@@ -293,7 +307,7 @@ class UiFlowTest : DbTest() {
     }
 
     @Test fun choosingAColorThemeIsSavedAndAboutShowsTheDeveloper() {
-        show { SettingsScreen(onBack = {}, onManageCategories = {}, vm = SettingsViewModel(env.settings, env.transport, com.kwentako.app.ui.lock.AppLock(env.settings, env.clock))) }
+        show { SettingsScreen(onBack = {}, onManageCategories = {}, vm = settingsVm()) }
         waitForText("Palay Green")
         listOf("Bigas Gold", "Dagat Blue", "High Contrast (easiest to read)").forEach { compose.onNodeWithText(it).performScrollTo().assertExists() }
         compose.onNodeWithText("Ube Purple").performScrollTo().performClick()

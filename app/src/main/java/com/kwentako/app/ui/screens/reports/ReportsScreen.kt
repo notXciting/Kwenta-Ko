@@ -229,8 +229,8 @@ fun ReportsScreen(onBack: () -> Unit, vm: ReportsViewModel = hiltViewModel()) {
             item { InfoRow(stringResource(R.string.report_total_purchases), money(r.purchasesTotal)) }
         }
     }
-    vm.previewPages?.let { pages ->
-        DocumentPreview(title = stringResource(R.string.report_preview_title), pages = pages, onDismiss = vm::closePreview) {
+    run {
+        DocumentPreview(title = stringResource(R.string.report_preview_title), pages = vm.previewPages, onDismiss = vm::closePreview) {
             BigButton(stringResource(R.string.action_share_pdf), { vm.export(pdf = true) }, Modifier.weight(1f), icon = Icons.Default.PictureAsPdf, enabled = !vm.busy)
             BigButton(stringResource(R.string.action_share_csv), { vm.export(pdf = false) }, Modifier.weight(1f), icon = Icons.Default.TableChart, enabled = !vm.busy,
                 container = MaterialTheme.colorScheme.secondaryContainer, content = MaterialTheme.colorScheme.onSecondaryContainer)

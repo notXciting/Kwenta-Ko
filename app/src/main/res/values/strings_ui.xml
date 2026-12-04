@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Screen text. Keep words simple: the main user is a store owner, not a tech person.
-     To add Filipino/Tagalog later, copy this file and strings.xml into res/values-tl/. -->
+     Every translatable string also needs a Filipino version in res/values-b+fil/strings.xml
+     (TranslationTest checks this). -->
 <resources>
     <!-- Common actions -->
     <string name="action_add_customer">Add customer</string>
@@ -172,7 +173,7 @@
     <string name="more_suppliers_hint">People you buy from</string>
     <string name="more_balances_hint">Who owes you, whom you owe</string>
     <string name="more_reports_hint">Profit, charts, PDF and CSV</string>
-    <string name="more_settings_hint">Colors, reminders, backup, lock</string>
+    <string name="more_settings_hint">Colors, reminders, backup, lock, language</string>
     <string name="home_today_profit_value">Profit today: %1$s</string>
 
     <!-- Onboarding -->

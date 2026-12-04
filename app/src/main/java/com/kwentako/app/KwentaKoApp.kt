@@ -37,6 +37,11 @@ class KwentaKoApp : Application(), Configuration.Provider {
     override val workManagerConfiguration: Configuration
         get() = Configuration.Builder().setWorkerFactory(workerFactory).build()
 
+    /** Notifications, receipts and reports use the language chosen in Settings too. */
+    override fun attachBaseContext(base: android.content.Context) {
+        super.attachBaseContext(com.kwentako.app.util.AppLocale.wrap(base))
+    }
+
     override fun onCreate() {
         super.onCreate()
         appScope.launch { seedDefaults() }

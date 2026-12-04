@@ -61,5 +61,20 @@ object Migrations {
         }
     }
 
-    val ALL: Array<Migration> = arrayOf(MIGRATION_1_2)
+    /**
+     * v2 → v3 (no table changes): Gas and Transport, the costs entered most often, move to the top of
+     * the expense category list. Every other category keeps its order below them.
+     */
+    val MIGRATION_2_3 = object : Migration(2, 3) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL(
+                "UPDATE `expense_categories` SET `sortOrder` = `sortOrder` + 2 " +
+                    "WHERE `systemKey` IS NULL OR `systemKey` NOT IN ('GAS', 'TRANSPORT')"
+            )
+            db.execSQL("UPDATE `expense_categories` SET `sortOrder` = 0 WHERE `systemKey` = 'GAS'")
+            db.execSQL("UPDATE `expense_categories` SET `sortOrder` = 1 WHERE `systemKey` = 'TRANSPORT'")
+        }
+    }
+
+    val ALL: Array<Migration> = arrayOf(MIGRATION_1_2, MIGRATION_2_3)
 }

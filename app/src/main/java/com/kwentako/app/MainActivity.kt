@@ -43,6 +43,11 @@ class MainActivity : FragmentActivity() {
     /** Screen requested by a tapped notification, consumed once navigation has happened. */
     private var pendingRoute by mutableStateOf<String?>(null)
 
+    /** Shows the app in the language chosen in Settings. */
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(com.kwentako.app.util.AppLocale.wrap(newBase))
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         intent.getStringExtra(EXTRA_ROUTE)?.let { pendingRoute = it }

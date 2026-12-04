@@ -53,7 +53,7 @@ abstract class KwentaKoDatabase : RoomDatabase() {
     abstract fun reportDao(): ReportDao
 
     companion object {
-        const val VERSION = 2
+        const val VERSION = 3
         const val NAME = "kwentako.db"
     }
 }

@@ -12,12 +12,21 @@ import javax.inject.Inject
  */
 interface StringResolver {
     fun defaultCategoryName(category: DefaultCategory): String
+    /** The same name in a given language (to rename untouched default categories when it changes). */
+    fun defaultCategoryName(category: DefaultCategory, language: AppLanguage): String
 }
 
 class AndroidStringResolver @Inject constructor(
     @ApplicationContext private val context: Context,
 ) : StringResolver {
-    override fun defaultCategoryName(category: DefaultCategory): String = context.getString(
+    override fun defaultCategoryName(category: DefaultCategory): String = context.getString(categoryNameRes(category))
+
+    override fun defaultCategoryName(category: DefaultCategory, language: AppLanguage): String =
+        AppLocale.localized(context, language).getString(categoryNameRes(category))
+}
+
+@androidx.annotation.StringRes
+fun categoryNameRes(category: DefaultCategory): Int =
         when (category) {
             DefaultCategory.RENT -> R.string.category_rent
             DefaultCategory.ELECTRICITY -> R.string.category_electricity
@@ -32,6 +41,3 @@ class AndroidStringResolver @Inject constructor(
             DefaultCategory.FOOD -> R.string.category_food
             DefaultCategory.OTHER -> R.string.category_other
         }
-    )
-
-}

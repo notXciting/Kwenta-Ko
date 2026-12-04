@@ -80,4 +80,21 @@ class MigrationTest {
         }
         migrated.close()
     }
+
+    @Test fun gasAndTransportMoveToTheTop() {
+        helper.createDatabase(db, 2).apply {
+            execSQL(
+                "INSERT INTO expense_categories (id, name, icon, isDefault, isArchived, sortOrder, systemKey) VALUES " +
+                    "(1, 'Rent', NULL, 1, 0, 0, 'RENT'), (2, 'Transport', NULL, 1, 0, 1, 'TRANSPORT'), " +
+                    "(3, 'Sacks', NULL, 0, 0, 2, NULL), (4, 'Gas', NULL, 1, 0, 3, 'GAS')"
+            )
+            close()
+        }
+        val migrated = helper.runMigrationsAndValidate(db, 3, true, Migrations.MIGRATION_2_3)
+        migrated.query("SELECT name FROM expense_categories ORDER BY sortOrder").use { c ->
+            val names = buildList { while (c.moveToNext()) add(c.getString(0)) }
+            assertEquals(listOf("Gas", "Transport", "Rent", "Sacks"), names)
+        }
+        migrated.close()
+    }
 }

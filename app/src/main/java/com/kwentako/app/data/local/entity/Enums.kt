@@ -29,5 +29,6 @@ enum class TransportAllocationMethod { BY_VALUE, BY_QUANTITY }
  * so code must look categories up by key, never by name.
  */
 enum class DefaultCategory {
-    RENT, ELECTRICITY, WATER, LABOR, PACKAGING, GAS, TRANSPORT, REPAIRS, SUPPLIES, FEES, FOOD, OTHER
+    // Gas and Transport first: they are the costs entered most often (deliveries and pickups).
+    GAS, TRANSPORT, RENT, ELECTRICITY, WATER, LABOR, PACKAGING, REPAIRS, SUPPLIES, FEES, FOOD, OTHER
 }

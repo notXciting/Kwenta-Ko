@@ -1,0 +1,567 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Filipino / Tagalog. Simple, everyday words a store owner uses (Taglish where that is what people
+     actually say, e.g. "Supplier", "Backup", "PIN"). Keep the same %1$s / %1$d placeholders as English. -->
+<resources>
+    <!-- App identity -->
+    <string name="app_tagline">Ang tindahan mo, pinadali.</string>
+    <string name="welcome_title">Maligayang pagdating sa KwentaKo</string>
+    <string name="welcome_body">Ihanda natin ang tindahan mo. Isang minuto lang ito.</string>
+    <string name="powered_by">Gawa ng KwentaKo</string>
+
+    <!-- Default expense categories -->
+    <string name="category_rent">Upa</string>
+    <string name="category_electricity">Kuryente</string>
+    <string name="category_water">Tubig</string>
+    <string name="category_labor">Sahod/Trabahador</string>
+    <string name="category_packaging">Sako/Lalagyan</string>
+    <string name="category_transport">Pasahe/Transportasyon</string>
+    <string name="category_repairs">Pagpapaayos</string>
+    <string name="category_supplies">Gamit sa Tindahan</string>
+    <string name="category_fees">Bayarin/Permit</string>
+    <string name="category_food">Pagkain/Meryenda</string>
+    <string name="category_other">Iba pa</string>
+    <string name="category_gas">Gas</string>
+
+    <!-- Reminders and notifications -->
+    <string name="channel_description">Mga paalala mula sa KwentaKo</string>
+    <string name="notice_customer_title">May utang si %1$s na %2$s</string>
+    <string name="notice_supplier_title">Bayaran si %1$s ng %2$s</string>
+    <string name="notice_due_tomorrow">Bayaran na bukas</string>
+    <string name="notice_due_today">Bayaran na ngayon</string>
+    <string name="notice_overdue_since">Lampas na sa takdang araw mula %1$s</string>
+    <plurals name="notice_low_stock_title">
+        <item quantity="one">%1$d paninda ang paubos na</item>
+        <item quantity="other">%1$d paninda ang paubos na</item>
+    </plurals>
+    <string name="notice_low_stock_item">%1$s (%2$s %3$s)</string>
+    <string name="notice_recurring_today">Bayaran na ngayon ang %1$s. Idagdag na?</string>
+    <string name="notice_recurring_tomorrow">Bayaran na bukas ang %1$s. Idagdag na?</string>
+    <string name="notice_recurring_overdue">Dapat nabayaran ang %1$s noong %2$s. Idagdag na?</string>
+    <string name="notice_recurring_body">Huling beses: %1$s. I-tap para tingnan at i-save.</string>
+    <string name="notice_add_it">Idagdag</string>
+    <string name="notice_end_of_day_title">May iba pa ba ngayong araw?</string>
+    <string name="notice_end_of_day_body">Ilista ang mga gastos ngayong araw, kasama ang gas, para kumpleto ang talaan mo.</string>
+    <string name="settings_reminders">Mga paalala</string>
+    <string name="settings_reminders_on">Araw-araw na paalala</string>
+    <string name="settings_reminders_hint">Isang beses sa isang araw: sino ang may utang sa iyo at kanino ka may utang (mula 1 araw bago ang takdang araw), mga bayaring umuulit, at mga paubos na paninda.</string>
+    <string name="settings_reminder_time">Oras ng paalala</string>
+    <string name="action_change_time">Palitan ang oras</string>
+    <string name="settings_end_of_day">Paalala sa gabi na ilista ang araw</string>
+    <string name="action_turn_on_notifications">Buksan ang notifications</string>
+    <string name="reminders_off_title">Patay ang mga paalala</string>
+    <string name="reminders_off_body">Naka-block ang notifications, kaya hindi ka mapapaalalahanan ng KwentaKo tungkol sa utang at mga bayarin. I-tap para buksan.</string>
+    <string name="action_send_reminder">Magpadala ng paalala</string>
+    <string name="reminder_via_sms">Text message</string>
+    <string name="reminder_via_other">Messenger / Viber / iba pa</string>
+    <string name="reminder_our_store">aming tindahan</string>
+    <string name="reminder_due_part">, bayaran sa %1$s</string>
+    <string name="reminder_message">Hi %1$s! Paalala lang po mula sa %2$s. Ang inyong balanse ay %3$s%4$s. Maraming salamat po!</string>
+
+    <!-- Delivery and pickup -->
+    <string name="action_add_delivery_cost">Idagdag ang gastos sa delivery</string>
+    <string name="action_add_pickup_cost">Idagdag ang gastos sa pickup</string>
+    <string name="delivery_title">Delivery</string>
+    <string name="pickup_title">Pickup</string>
+    <string name="expense_link_title">Para ba ito sa delivery o pickup?</string>
+    <string name="expense_link_none">Hindi</string>
+    <string name="expense_link_delivery">Delivery</string>
+    <string name="expense_link_pickup">Pickup</string>
+    <string name="expense_link_which_sale">Aling benta ang idineliver?</string>
+    <string name="expense_link_which_purchase">Aling binili ang kinuha?</string>
+    <string name="expense_link_choose">Pumili</string>
+    <string name="filter_delivery_pickup">Delivery at pickup</string>
+    <string name="home_transport_part">Para sa delivery at pickup: %1$s</string>
+    <string name="report_transport_costs">Gastos sa delivery at pickup</string>
+    <string name="report_purchases_col">Binili</string>
+    <string name="report_sales_col">Benta</string>
+    <string name="report_times_col">Beses</string>
+
+    <!-- Automatic backup -->
+    <string name="auto_backup_title">Kusang backup</string>
+    <string name="auto_backup_explain">Kusang nagse-save ang KwentaKo ng backup sa folder na pipiliin mo. Pumili ng folder sa SD card o sa Google Drive para ligtas ang talaan mo kahit mawala ang phone.</string>
+    <string name="auto_backup_switch">Kusang mag-backup</string>
+    <string name="auto_backup_folder">Folder ng backup</string>
+    <string name="auto_backup_no_folder">Wala pang napiling folder</string>
+    <string name="auto_backup_choose_folder">Pumili ng folder</string>
+    <string name="auto_backup_change_folder">Palitan ang folder</string>
+    <string name="auto_backup_how_often">Gaano kadalas</string>
+    <string name="auto_backup_daily">Araw-araw</string>
+    <string name="auto_backup_weekly">Linggo-linggo</string>
+    <string name="auto_backup_keep">Itago ang pinakabago</string>
+    <plurals name="auto_backup_keep_value">
+        <item quantity="one">%1$d backup</item>
+        <item quantity="other">%1$d backup</item>
+    </plurals>
+    <string name="auto_backup_when">Ginagawa ang backup tuwing gabi (mga 9 PM). Binubura ang mga luma para hindi mapuno ang folder.</string>
+    <string name="auto_backup_last">Huling kusang backup</string>
+    <string name="auto_backup_not_yet">Wala pa</string>
+    <string name="auto_backup_failed">Hindi na-save ang huling backup. Baka nailipat ang folder o natanggal ang SD card. Pakipili ulit ang folder.</string>
+    <string name="auto_backup_now">Mag-backup sa folder ngayon</string>
+    <string name="auto_backup_saved_list">Naka-save sa folder na ito</string>
+    <string name="auto_backup_none_saved">Wala pang kusang backup sa folder na ito.</string>
+    <string name="auto_backup_restore_this">Ibalik</string>
+    <string name="auto_backup_size_kb">%1$s · %2$d KB</string>
+    <string name="msg_auto_backup_saved">Na-save ang backup sa %1$s</string>
+    <string name="msg_auto_backup_failed">Hindi ma-save sa folder. Pakipili ulit ang folder.</string>
+    <string name="notice_auto_backup_failed_title">Hindi gumana ang kusang backup</string>
+    <string name="notice_auto_backup_failed_body">Hindi na-save ang talaan mo sa folder ng backup. I-tap para pumili ulit ng folder.</string>
+
+    <!-- Sharing and previews -->
+    <string name="action_share">I-share</string>
+    <string name="action_share_pdf">I-share ang PDF</string>
+    <string name="action_share_csv">I-share ang CSV</string>
+    <string name="action_share_receipt">I-share ang resibo</string>
+    <string name="action_preview_report">Tingnan ang ulat</string>
+    <string name="report_preview_title">Silip sa ulat</string>
+    <string name="receipt_preview_title">Resibo</string>
+    <string name="action_close">Isara</string>
+    <string name="action_zoom_in">Palakihin</string>
+    <string name="action_zoom_out">Paliitin</string>
+    <string name="preview_page">Pahina %1$d sa %2$d</string>
+    <string name="msg_share_failed">Hindi mabuksan ang pag-share. Nagawa pa rin ang file.</string>
+    <string name="msg_export_ready">Handa na: %1$s</string>
+    <string name="range_custom">Pumili ng petsa</string>
+
+    <!-- Reports -->
+    <string name="reports_title">Mga ulat</string>
+    <string name="report_summary">Buod</string>
+    <string name="report_total_sales">Kabuuang benta</string>
+    <string name="report_sale_count">Bilang ng benta</string>
+    <plurals name="report_sales_count_sub">
+        <item quantity="one">%1$d benta</item>
+        <item quantity="other">%1$d benta</item>
+    </plurals>
+    <string name="report_total_purchases">Kabuuang binili</string>
+    <string name="report_total_expenses">Kabuuang gastos</string>
+    <string name="report_profit">Kita</string>
+    <string name="report_item_sales">Benta ng paninda</string>
+    <string name="report_cost_of_goods">Puhunan ng nabenta</string>
+    <string name="report_margin">Tubo: %1$s%%</string>
+    <string name="report_delivery_fees">Singil sa delivery</string>
+    <string name="report_business_expenses">Iba pang gastos sa negosyo</string>
+    <string name="report_net_profit">Malinis na kita</string>
+    <string name="report_transport_in_cost_note">Kasama ang gastos sa pickup sa puhunan ng nabenta (Settings: isama ang gastos sa transportasyon sa puhunan).</string>
+    <string name="report_by_period">Benta at gastos sa paglipas ng panahon</string>
+    <string name="report_period_col">Panahon</string>
+    <string name="report_best_sellers">Pinakamabentang paninda</string>
+    <string name="report_item_row">Nabenta %1$s · kita %2$s</string>
+    <string name="report_top_customers">Pinakamalaking mamimili</string>
+    <string name="report_still_owes">May utang pa na %1$s</string>
+    <string name="report_transport_routes">Gastos sa biyahe bawat ruta</string>
+    <string name="report_route">Ruta</string>
+    <plurals name="report_route_row">
+        <item quantity="one">%1$s (%2$d beses)</item>
+        <item quantity="other">%1$s (%2$d beses)</item>
+    </plurals>
+    <string name="report_pickup_from">Pickup mula kay %1$s</string>
+    <string name="report_delivery_to">Delivery kay %1$s</string>
+    <string name="report_pickup_by_supplier">Biyahe bawat supplier (pickup)</string>
+    <string name="report_delivery_by_customer">Biyahe bawat mamimili (delivery)</string>
+    <string name="report_nothing">Walang nakatala.</string>
+    <string name="report_empty_title">Walang laman sa panahong ito</string>
+    <string name="report_empty_hint">Pumili ng ibang petsa, o maglista muna ng benta at gastos.</string>
+    <string name="chart_description">Tsart ng benta at gastos. Kabuuang benta %1$s, kabuuang gastos %2$s.</string>
+    <string name="chart_show_numbers">Ipakita ang mga numero</string>
+    <string name="chart_hide_numbers">Itago ang mga numero</string>
+    <string name="chart_table_hint">Benta / gastos sa bawat panahon.</string>
+
+    <!-- Exports -->
+    <string name="export_title">Ulat ng KwentaKo</string>
+    <string name="export_period">Panahon</string>
+    <string name="export_period_value">%1$s hanggang %2$s</string>
+    <string name="export_generated">Ginawa noong</string>
+    <string name="export_from">Mula</string>
+    <string name="export_to">Para kay</string>
+    <string name="export_times">Beses</string>
+    <string name="export_footer">Ginawa gamit ang KwentaKo noong %1$s · pahina %2$d</string>
+
+    <!-- Receipts -->
+    <string name="receipt_number">Resibo #%1$d</string>
+    <string name="receipt_customer">Mamimili: %1$s</string>
+    <string name="receipt_total">KABUUAN</string>
+    <string name="receipt_thanks">Salamat po!</string>
+    <string name="receipt_as_image">Ipadala bilang larawan</string>
+    <string name="receipt_as_pdf">Ipadala bilang PDF</string>
+
+    <!-- Backup -->
+    <string name="backup_title">Backup at pagbabalik</string>
+    <string name="backup_last">Huling backup</string>
+    <string name="backup_never">Hindi pa</string>
+    <string name="backup_explain">Ang backup ay isang file na may lahat ng talaan mo: paninda, benta, binili, bayad, mamimili, supplier, at gastos (kasama ang sarili mong kategorya at pangalan). Itago ito sa labas ng phone na ito.</string>
+    <string name="backup_save_phone">I-save ang backup sa phone</string>
+    <string name="backup_share">Ipadala ang backup (Google Drive, Gmail…)</string>
+    <string name="backup_share_hint">Hindi kasama: mga litrato ng resibo, at settings gaya ng pangalan ng negosyo at PIN.</string>
+    <string name="backup_weekly_reminder">Paalalahanan ako linggo-linggo</string>
+    <string name="backup_restore_title">Ibalik mula sa backup</string>
+    <string name="backup_restore_explain">Papalitan ang LAHAT ng talaan sa phone na ito ng laman ng backup. May itatagong kopya ng kasalukuyang talaan para sigurado.</string>
+    <string name="backup_restore">Pumili ng backup file</string>
+    <string name="backup_restore_now">Palitan ang talaan ko</string>
+    <string name="backup_restore_confirm">Laman ng backup na ito:\nBenta: %1$d\nBinili: %2$d\nGastos: %3$d\nPaninda: %4$d\n\nPapalitan ang lahat sa phone na ito? Magre-restart ang app.</string>
+    <string name="backup_not_kwentako">Hindi ito backup ng KwentaKo. Pumili ng file na nagsisimula sa KwentaKo_.</string>
+    <string name="backup_too_new">Gawa ito ng mas bagong KwentaKo. I-update muna ang app.</string>
+    <string name="backup_damaged">Sira ang backup file na ito at hindi magagamit.</string>
+    <string name="msg_backup_saved">Na-save ang backup</string>
+    <string name="msg_backup_failed">Hindi natapos. Pakisubukan ulit.</string>
+    <string name="notice_backup_title">Oras na para i-backup ang talaan mo</string>
+    <string name="notice_backup_never">Wala ka pang backup. Saglit lang ito.</string>
+    <plurals name="notice_backup_days">
+        <item quantity="one">%1$d araw na mula sa huling backup.</item>
+        <item quantity="other">%1$d araw na mula sa huling backup.</item>
+    </plurals>
+
+    <!-- App lock -->
+    <string name="settings_app_lock">Lock ng app</string>
+    <string name="lock_is_on">Naka-on ang PIN lock. Hihingin ng KwentaKo ang PIN pagbukas.</string>
+    <string name="lock_is_off">I-lock ang KwentaKo gamit ang 4 na numerong PIN para hindi makita ng iba ang talaan mo.</string>
+    <string name="lock_turn_on">I-on ang PIN lock</string>
+    <string name="lock_turn_off">I-off ang PIN lock</string>
+    <string name="lock_change_pin">Palitan ang PIN</string>
+    <string name="lock_fingerprint_switch">Buksan gamit ang fingerprint</string>
+    <string name="lock_fingerprint_hint">Puwede mo ring gamitin ang sariling lock ng phone. Iyon din ang daan kapag nakalimutan mo ang PIN.</string>
+    <string name="lock_enter_pin">Ilagay ang PIN mo</string>
+    <string name="lock_enter_current">Ilagay ang kasalukuyang PIN</string>
+    <string name="lock_choose_pin">Pumili ng 4 na numerong PIN</string>
+    <string name="lock_confirm_pin">Ilagay ulit ang parehong PIN</string>
+    <string name="lock_pins_differ">Magkaiba ang dalawang PIN. Subukan ulit.</string>
+    <string name="lock_wrong_pin_simple">Mali ang PIN</string>
+    <plurals name="lock_wrong_pin">
+        <item quantity="one">Mali ang PIN. %1$d subok na lang.</item>
+        <item quantity="other">Mali ang PIN. %1$d subok na lang.</item>
+    </plurals>
+    <plurals name="lock_wait">
+        <item quantity="one">Sobrang daming subok. Maghintay ng %1$d segundo.</item>
+        <item quantity="other">Sobrang daming subok. Maghintay ng %1$d segundo.</item>
+    </plurals>
+    <string name="lock_use_fingerprint">Gamitin ang fingerprint</string>
+    <string name="lock_forgot_hint">Nakalimutan ang PIN? I-tap ang fingerprint at gamitin ang sariling lock ng phone.</string>
+    <string name="lock_delete_digit">Burahin ang numero</string>
+    <string name="lock_digits_entered">Nailagay: %1$d sa %2$d</string>
+    <string name="lock_prompt_title">Buksan ang KwentaKo</string>
+    <string name="lock_prompt_subtitle">Gamitin ang fingerprint o ang lock ng phone</string>
+
+    <!-- Language & currency -->
+    <string name="settings_language">Wika</string>
+    <string name="settings_currency">Pera</string>
+    <string name="settings_currency_value">Piso ng Pilipinas (₱)</string>
+    <string name="settings_language_hint">Mapapalitan ang lahat ng salita sa app, resibo at ulat. Hindi magbabago ang talaan mo.</string>
+    <string name="settings_language_confirm">Magre-restart ang app para mapalitan ang wika. Hindi magbabago ang talaan mo.</string>
+
+    <!-- Common actions -->
+    <string name="action_add_customer">Magdagdag ng mamimili</string>
+    <string name="action_add_expense">Magdagdag ng Gastos</string>
+    <string name="action_add_item">Magdagdag ng paninda</string>
+    <string name="action_add_line">Magdagdag pa ng paninda</string>
+    <string name="action_add_payment">Magtala ng Bayad</string>
+    <string name="action_add_supplier">Magdagdag ng supplier</string>
+    <string name="action_add_unit">Magdagdag pa ng sukat</string>
+    <string name="action_adjust_stock">Iwasto ang stock</string>
+    <string name="action_archive">Itago</string>
+    <string name="action_back">Bumalik</string>
+    <string name="action_cancel">Kanselahin</string>
+    <string name="action_clear">Burahin</string>
+    <string name="action_delete">Burahin</string>
+    <string name="action_edit">Baguhin</string>
+    <string name="action_fully_paid">Bayad na lahat</string>
+    <string name="action_manage">Ayusin</string>
+    <string name="action_move_down">Ibaba</string>
+    <string name="action_move_up">Itaas</string>
+    <string name="action_new_purchase">Bagong Bili</string>
+    <string name="action_new_sale">Bagong Benta</string>
+    <string name="action_next">Susunod</string>
+    <string name="action_ok">OK</string>
+    <string name="action_pay_supplier">Bayaran ang Supplier</string>
+    <string name="action_receive_payment">Tumanggap ng Bayad</string>
+    <string name="action_remove">Alisin</string>
+    <string name="action_rename">Palitan ang pangalan</string>
+    <string name="action_save">I-save</string>
+    <string name="action_save_continue">I-save at magpatuloy</string>
+    <string name="action_skip">Mamaya na lang</string>
+    <string name="action_unarchive">Ipakita ulit</string>
+    <string name="action_undo">IBALIK</string>
+
+    <!-- Common words -->
+    <string name="balance">Balanse</string>
+    <string name="paid">Bayad</string>
+    <string name="total">Kabuuan</string>
+    <string name="already_paid">Nabayaran na</string>
+    <string name="overdue">Lampas na</string>
+    <string name="low_stock">Paubos na</string>
+    <string name="date_none">Wala pa</string>
+    <string name="search_hint">Maghanap</string>
+    <string name="search_no_results">Walang nakita</string>
+    <string name="archived_suffix">(nakatago)</string>
+    <string name="walk_in_customer">Walk-in na mamimili</string>
+    <string name="sales">Benta</string>
+    <string name="purchases">Binili</string>
+    <string name="qty_with_unit">%1$s %2$s</string>
+    <string name="stock_split">%1$s × %2$s + %3$s %4$s</string>
+    <string name="stock_whole_units">%1$s × %2$s</string>
+    <string name="unit_name_sized">%1$s %2$s%3$s</string>
+    <string name="default_base_unit">kg</string>
+    <string name="default_big_unit">Sako</string>
+    <string name="name_with_count">%1$s (%2$d×)</string>
+    <string name="due_on">Bayaran sa %1$s</string>
+    <string name="unpaid_since">Hindi pa bayad mula %1$s</string>
+
+    <!-- Status -->
+    <string name="status_paid">Bayad na</string>
+    <string name="status_partial">Kulang pa</string>
+    <string name="status_unpaid">Hindi pa bayad</string>
+    <string name="status_utang">Utang</string>
+
+    <!-- Form fields -->
+    <string name="field_address">Address</string>
+    <string name="field_amount">Halaga</string>
+    <string name="field_amount_paid">Halagang ibinayad</string>
+    <string name="field_amount_paid_now">Ibinayad ngayon</string>
+    <string name="field_base_unit">Pangunahing sukat (hal. kg)</string>
+    <string name="field_category">Kategorya</string>
+    <string name="field_conversion">Laki ng sukat</string>
+    <string name="field_conversion_hint">Ilang %1$s ang laman nito?</string>
+    <string name="field_cost_each">Puhunan bawat isa</string>
+    <string name="field_custom_name">Pangalan</string>
+    <string name="field_customer">Mamimili</string>
+    <string name="field_date">Petsa</string>
+    <string name="field_delivery_fee">Singil sa delivery</string>
+    <string name="field_due_date">Takdang araw ng bayad</string>
+    <string name="field_interval">Gaano kadalas</string>
+    <string name="field_item">Paninda</string>
+    <string name="field_item_category">Grupo (hindi kailangan)</string>
+    <string name="field_lines">Mga paninda</string>
+    <string name="field_name">Pangalan</string>
+    <string name="field_note">Tala (hindi kailangan)</string>
+    <string name="field_payment_method">Ibinayad gamit ang</string>
+    <string name="field_phone">Telepono</string>
+    <string name="field_price">Presyo</string>
+    <string name="field_price_each">Presyo bawat isa</string>
+    <string name="field_quantity">Dami</string>
+    <string name="field_quantity_change">Dami</string>
+    <string name="field_recurring_interval">Gaano kadalas</string>
+    <string name="field_supplier">Supplier</string>
+    <string name="field_threshold">Babalaan ako kapag ganito o mas kaunti na ang stock</string>
+    <string name="field_title">Pamagat</string>
+    <string name="field_unit">Sukat</string>
+    <string name="field_unit_name">Pangalan ng sukat (hal. Sako 50kg)</string>
+
+    <!-- Errors and warnings -->
+    <string name="error_required">Pakilagay: %1$s</string>
+    <string name="error_must_be_positive">Dapat higit sa zero ang %1$s</string>
+    <string name="error_not_negative">Hindi puwedeng mas mababa sa zero ang %1$s</string>
+    <string name="error_overpayment">Mas malaki iyan sa balanse (%1$s)</string>
+    <string name="error_payments_exceed_total">Nabayaran na ang %1$s, mas malaki sa bagong kabuuan</string>
+    <string name="error_duplicate">Gamit na ang pangalang iyan</string>
+    <string name="error_duplicate_archived">Gamit na ang pangalang iyan ng isang nakatago. Ipakita na lang ulit iyon.</string>
+    <string name="error_not_found">Wala na ang talaang ito</string>
+    <string name="error_unit_mismatch">Hindi para sa panindang ito ang sukat na iyan</string>
+    <string name="error_in_use">Ginagamit pa ito ng mga naka-save na talaan. Itago na lang.</string>
+    <string name="error_nothing_to_pay">Wala nang babayaran</string>
+    <string name="error_pick_item">Pumili ng paninda sa bawat linya</string>
+    <string name="error_pick_supplier">Pumili ng supplier</string>
+    <string name="error_utang_needs_customer">Pumili ng mamimili para maitala ang utang</string>
+    <string name="warning_negative_stock">Paalala: mas mababa na sa zero ang stock ng %1$s (%2$s)</string>
+
+    <!-- Messages -->
+    <string name="msg_saved">Na-save</string>
+    <string name="msg_deleted">Nabura</string>
+    <string name="msg_payment_saved">Na-save ang bayad</string>
+    <string name="msg_payment_deleted">Nabura ang bayad</string>
+    <string name="msg_sale_deleted">Nabura ang benta</string>
+    <string name="msg_purchase_deleted">Nabura ang binili</string>
+    <string name="msg_expense_saved">Na-save ang gastos: %1$s</string>
+    <string name="msg_expense_deleted">Nabura ang gastos</string>
+    <string name="msg_item_archived">Itinago ang paninda</string>
+    <string name="msg_party_archived">Itinago. Nananatili ang mga talaan nila.</string>
+    <string name="msg_stock_adjusted">Na-update ang stock</string>
+    <string name="msg_category_archived">Itinago ang %1$s sa listahan</string>
+
+    <!-- Date ranges and filters -->
+    <string name="range_today">Ngayon</string>
+    <string name="range_this_week">Ngayong linggo</string>
+    <string name="range_this_month">Ngayong buwan</string>
+    <string name="range_last_month">Nakaraang buwan</string>
+    <string name="range_this_year">Ngayong taon</string>
+    <string name="range_all">Lahat</string>
+    <string name="filter_all">Lahat</string>
+    <string name="filter_overdue">Lampas na</string>
+    <string name="filter_due_week">Bayaran sa loob ng 7 araw</string>
+    <string name="filter_item">Paninda</string>
+    <string name="filter_all_items">Lahat ng paninda</string>
+    <string name="sort_overdue_first">Una ang malapit nang bayaran</string>
+    <string name="sort_oldest">Una ang pinakaluma</string>
+    <string name="sort_biggest">Una ang pinakamalaki</string>
+
+    <!-- Pickers -->
+    <string name="pick_item">Pumili ng paninda</string>
+    <string name="pick_supplier">Pumili ng supplier</string>
+    <string name="picker_add_new">+ Idagdag ang \"%1$s\"</string>
+    <string name="picker_empty">Wala pang laman. Mag-type ng pangalan para magdagdag.</string>
+
+    <!-- Home -->
+    <string name="home_today_sales">Benta ngayon</string>
+    <string name="home_to_receive">Pera na sisingilin</string>
+    <string name="home_to_pay">Pera na babayaran</string>
+    <string name="home_month_expenses">Gastos ngayong buwan</string>
+    <string name="home_overdue">Bayaran na o lampas na</string>
+    <string name="home_owes_you">May utang sa iyo si %1$s (bayaran sa %2$s)</string>
+    <string name="home_you_owe">May utang ka kay %1$s (bayaran sa %2$s)</string>
+    <string name="home_low_stock">Paubos na</string>
+    <string name="home_money_title">Pera</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_sales">Benta</string>
+    <string name="tab_expenses">Gastos</string>
+    <string name="tab_more">Iba pa</string>
+    <string name="more_title">Iba pa</string>
+    <string name="more_items_hint">Stock, presyo at sukat</string>
+    <string name="more_customers_hint">Mga bumibili sa iyo</string>
+    <string name="more_suppliers_hint">Mga binibilhan mo</string>
+    <string name="more_balances_hint">Sino ang may utang sa iyo, kanino ka may utang</string>
+    <string name="more_reports_hint">Kita, tsart, PDF at CSV</string>
+    <string name="more_settings_hint">Kulay, paalala, backup, lock, wika</string>
+    <string name="home_today_profit_value">Kita ngayon: %1$s</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_business_name">Pangalan ng negosyo</string>
+    <string name="onboarding_item_title">Ang una mong paninda</string>
+    <string name="onboarding_item_body">Halimbawa, bigas. Puwede kang magdagdag pa mamaya.</string>
+    <string name="onboarding_big_unit">Pangalan ng malaking sukat</string>
+    <string name="onboarding_big_unit_size">Ilang %1$s sa isa?</string>
+    <string name="onboarding_buy_per_big">Puhunan bawat %1$s</string>
+    <string name="onboarding_sell_per_big">Presyo ng benta bawat %1$s</string>
+    <string name="onboarding_sell_per_base">Presyo ng benta bawat %1$s</string>
+    <string name="onboarding_opening_stock">%1$s na stock ngayon</string>
+    <string name="onboarding_done_title">Ayos na!</string>
+    <string name="onboarding_done_body">Puwede ka nang magtala ng benta, binili, bayad at gastos.</string>
+    <string name="onboarding_start">Simulan ang KwentaKo</string>
+    <string name="onboarding_review_categories">Tingnan ang mga kategorya ng gastos</string>
+
+    <!-- Items -->
+    <string name="items_title">Mga paninda</string>
+    <string name="items_empty_title">Wala pang paninda</string>
+    <string name="items_empty_hint">Idagdag ang mga tinitinda mo, gaya ng bigas, kasama ang presyo bawat sako at kilo.</string>
+    <string name="item_new_title">Bagong paninda</string>
+    <string name="item_edit_title">Baguhin ang paninda</string>
+    <string name="item_name_hint">Pangalan ng paninda (hal. Dinorado Rice)</string>
+    <string name="item_base_unit_hint">Binibilang ang stock sa pangunahing sukat. Nakasulat sa bawat sukat ng benta kung ilan ang laman nito.</string>
+    <string name="item_opening_stock">Stock mo ngayon</string>
+    <string name="item_stock">Stock</string>
+    <string name="item_total_in_base">Kabuuan</string>
+    <string name="item_avg_cost">Karaniwang puhunan bawat %1$s</string>
+    <string name="item_units_prices">Sukat at presyo</string>
+    <string name="item_buy_price">Puhunan</string>
+    <string name="item_sell_price">Presyo ng benta</string>
+    <string name="item_price_history">Kasaysayan ng puhunan</string>
+    <string name="price_history_row">%1$s · %2$s · %3$s</string>
+    <string name="item_movements">Kasaysayan ng stock</string>
+    <string name="item_archive_confirm">Itago ang panindang ito sa listahan? Mananatili ang kasaysayan nito.</string>
+    <string name="in_stock">Stock: %1$s</string>
+    <string name="adjust_add">Dagdag</string>
+    <string name="adjust_remove">Bawas</string>
+    <string name="reason_damaged">Sira</string>
+    <string name="reason_spillage">Natapon</string>
+    <string name="reason_count">Binilang ulit</string>
+    <string name="reason_other">Iba pa</string>
+    <string name="movement_purchase">Binili</string>
+    <string name="movement_sale">Nabenta</string>
+    <string name="movement_adjustment">Iniwasto</string>
+    <string name="movement_edit">Binago</string>
+    <string name="movement_delete">Binura</string>
+
+    <!-- Sales and purchases -->
+    <string name="sale_title">Benta</string>
+    <string name="sale_new_title">Bagong Benta</string>
+    <string name="sale_edit_title">Baguhin ang Benta</string>
+    <string name="purchase_title">Binili</string>
+    <string name="purchase_new_title">Bagong Bili</string>
+    <string name="purchase_edit_title">Baguhin ang Binili</string>
+    <string name="editor_no_items">Magdagdag muna ng paninda, saka bumalik dito.</string>
+    <string name="editor_payments_hint">Para baguhin ang mga bayad, gamitin ang listahan ng bayad sa benta o binili.</string>
+    <string name="line_total">Kabuuan ng linya</string>
+    <string name="line_detail">%1$s × %2$s @ %3$s</string>
+    <string name="profit_hint">Puhunan %1$s · Kita %2$s (%3$d%%)</string>
+    <string name="gross_profit">Kita sa paninda</string>
+    <string name="payment_history">Mga bayad</string>
+    <string name="txn_deleted">Nabura na ang talaang ito.</string>
+    <string name="sale_delete_confirm">Burahin ang bentang ito? Babalik sa stock ang mga paninda.</string>
+    <string name="purchase_delete_confirm">Burahin ang biniling ito? Aalisin sa stock ang mga paninda.</string>
+    <string name="net_delivery_cost">Gastos sa delivery (bawas ang singil)</string>
+    <string name="pickup_cost">Gastos sa pickup</string>
+    <string name="transactions_title">Benta at binili</string>
+    <string name="history_empty_title">Walang transaksyon dito</string>
+    <string name="history_empty_hint">Subukan ang ibang petsa o filter.</string>
+
+    <!-- Payments -->
+    <string name="pay_full_balance">Bayaran ang buong balanse</string>
+    <string name="payment_apply_to">Ilapat ang bayad sa</string>
+    <string name="payment_oldest_first">Una ang pinakalumang utang</string>
+    <string name="payment_cash">Cash</string>
+    <string name="payment_gcash">GCash</string>
+    <string name="payment_other">Iba pa</string>
+
+    <!-- Customers, suppliers, balances -->
+    <string name="customers_title">Mga mamimili</string>
+    <string name="suppliers_title">Mga supplier</string>
+    <string name="customers_empty_title">Wala pang mamimili</string>
+    <string name="customers_empty_hint">Idagdag ang mga suki mo para masubaybayan ang utang nila.</string>
+    <string name="suppliers_empty_title">Wala pang supplier</string>
+    <string name="suppliers_empty_hint">Idagdag ang mga binibilhan mo.</string>
+    <string name="party_owes_you">Utang sa iyo</string>
+    <string name="party_you_owe">Utang mo</string>
+    <string name="party_total_bought">Kabuuang binili niya</string>
+    <string name="party_total_purchased">Kabuuang binili mo</string>
+    <string name="party_total_paid">Kabuuang bayad</string>
+    <string name="party_no_txns">Wala pang transaksyon.</string>
+    <string name="party_remove_confirm">Alisin? Kung may mga talaan, mananatili ang mga ito at itatago lang ang pangalan.</string>
+    <string name="balances_title">Utang / Balanse</string>
+    <string name="tab_to_receive">Sisingilin</string>
+    <string name="tab_to_pay">Babayaran</string>
+    <string name="balances_empty_title">Bayad na lahat!</string>
+    <string name="balances_empty_hint">Walang may balanse dito.</string>
+
+    <!-- Expenses -->
+    <string name="expenses_title">Gastos</string>
+    <string name="expense_new_title">Magdagdag ng Gastos</string>
+    <string name="expense_edit_title">Baguhin ang Gastos</string>
+    <string name="expense_name_hint">Para saan ito? (hal. Yelo para sa delivery)</string>
+    <string name="expense_repeats">Umuulit</string>
+    <string name="interval_weekly">Linggo-linggo</string>
+    <string name="interval_monthly">Buwan-buwan</string>
+    <string name="new_category">Bagong kategorya</string>
+    <string name="new_category_name">Pangalan ng kategorya</string>
+    <string name="more_options">Iba pang opsyon</string>
+    <string name="attach_receipt">Maglagay ng litrato ng resibo</string>
+    <string name="receipt_attached">May resibo na (palitan)</string>
+    <string name="remove_receipt">Alisin ang litrato ng resibo</string>
+    <string name="expenses_by_category">Ayon sa kategorya</string>
+    <string name="expenses_tap_category">I-tap ang kategorya para makita ang laman.</string>
+    <string name="expenses_empty_title">Walang gastos dito</string>
+    <string name="expenses_empty_hint">Itala ang upa, bayarin, sako, meryenda… lahat ng ginastos sa negosyo.</string>
+    <string name="categories_title">Mga kategorya ng gastos</string>
+    <string name="categories_hint">Gamitin ang mga arrow para baguhin ang ayos. Nakatago ang mga naka-archive pero kasama pa rin sa ulat ang mga gastos nila.</string>
+    <string name="categories_archived">Nakatago</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_business">Negosyo</string>
+    <string name="settings_low_stock_default">Karaniwang babala sa paubos na stock para sa bagong paninda</string>
+    <string name="settings_display">Itsura</string>
+    <string name="settings_theme">Maliwanag o madilim</string>
+    <string name="settings_large_text">Malalaking letra</string>
+    <string name="settings_costs">Puhunan</string>
+    <string name="settings_include_transport">Isama ang gastos sa transportasyon sa puhunan ng paninda</string>
+    <string name="settings_include_transport_hint">ON: idinadagdag ang gastos sa pickup sa puhunan ng biniling paninda, kaya mas eksakto ang kita bawat benta. OFF: hiwalay na gastos ang transportasyon.</string>
+    <string name="allocation_by_value">Hatiin ayon sa halaga</string>
+    <string name="allocation_by_quantity">Hatiin ayon sa dami</string>
+    <string name="settings_about">Tungkol</string>
+    <string name="settings_version">Bersyon</string>
+    <string name="settings_developer">Gumawa</string>
+    <string name="settings_color_theme">Kulay</string>
+    <string name="color_theme_palay">Berdeng Palay</string>
+    <string name="color_theme_bigas">Gintong Bigas</string>
+    <string name="color_theme_dagat">Asul na Dagat</string>
+    <string name="color_theme_ube">Lilang Ube</string>
+    <string name="color_theme_high_contrast">Mataas na Contrast (pinakamadaling basahin)</string>
+    <string name="theme_selected">Napili</string>
+    <string name="theme_system">Gaya ng phone</string>
+    <string name="theme_light">Maliwanag</string>
+    <string name="theme_dark">Madilim</string>
+</resources>

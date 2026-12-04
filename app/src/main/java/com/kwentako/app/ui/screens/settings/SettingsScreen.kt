@@ -1,5 +1,12 @@
 package com.kwentako.app.ui.screens.settings
 
+import android.content.Context
+import com.kwentako.app.domain.usecase.ChangeLanguageUseCase
+import com.kwentako.app.util.AppLanguage
+import com.kwentako.app.util.AppLocale
+import com.kwentako.app.ui.components.ConfirmDialog
+import com.kwentako.app.ui.components.ChoiceChips
+import dagger.hilt.android.qualifiers.ApplicationContext
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -91,7 +98,18 @@ class SettingsViewModel @Inject constructor(
     private val repo: SettingsRepository,
     private val transport: ApplyTransportCostUseCase,
     val appLock: AppLock,
+    private val changeLanguage: ChangeLanguageUseCase,
+    @ApplicationContext private val context: Context,
 ) : ViewModel() {
+    val language: AppLanguage = AppLocale.current(context)
+
+    /** Saves the new language, renames untouched default categories, then restarts the app in it. */
+    fun setLanguage(to: AppLanguage) = viewModelScope.launch {
+        changeLanguage(language, to)
+        AppLocale.save(context, to)
+        AppLocale.restart(context)
+    }
+
     val settings = repo.settings.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     fun update(t: (AppSettings) -> AppSettings) = viewModelScope.launch { repo.update(t) }
@@ -145,11 +163,7 @@ fun SettingsScreen(onBack: () -> Unit, onManageCategories: () -> Unit, onBackup:
             }
             BigButton(stringResource(R.string.backup_title), onBackup, icon = Icons.Default.Backup)
             AppLockSection(settings, vm)
-            SectionCard(title = stringResource(R.string.settings_language)) {
-                InfoRow(stringResource(R.string.settings_language), stringResource(R.string.settings_language_value))
-                InfoRow(stringResource(R.string.settings_currency), stringResource(R.string.settings_currency_value))
-                Text(stringResource(R.string.settings_language_hint), style = MaterialTheme.typography.bodySmall)
-            }
+            LanguageSection(vm)
             BigButton(stringResource(R.string.categories_title), onManageCategories, icon = Icons.Default.Category,
                 container = MaterialTheme.colorScheme.secondaryContainer, content = MaterialTheme.colorScheme.onSecondaryContainer)
             SectionCard(title = stringResource(R.string.settings_about)) {
@@ -317,4 +331,29 @@ fun ThemeMode.label(): Int = when (this) {
     ThemeMode.SYSTEM -> R.string.theme_system
     ThemeMode.LIGHT -> R.string.theme_light
     ThemeMode.DARK -> R.string.theme_dark
+}
+
+@Composable
+private fun LanguageSection(vm: SettingsViewModel) {
+    var confirm by remember { mutableStateOf<AppLanguage?>(null) }
+    SectionCard(title = stringResource(R.string.settings_language)) {
+        // Each language is written in its own words, so it can be found even when the app is in the other one.
+        ChoiceChips(AppLanguage.entries, vm.language, { stringResource(languageName(it)) }, { if (it != vm.language) confirm = it })
+        Text(stringResource(R.string.settings_language_hint), style = MaterialTheme.typography.bodySmall)
+        InfoRow(stringResource(R.string.settings_currency), stringResource(R.string.settings_currency_value))
+    }
+    confirm?.let { to ->
+        ConfirmDialog(
+            title = stringResource(languageName(to)),
+            text = stringResource(R.string.settings_language_confirm),
+            confirmLabel = stringResource(R.string.action_ok),
+            onConfirm = { vm.setLanguage(to) },
+            onDismiss = { confirm = null },
+        )
+    }
+}
+
+private fun languageName(language: AppLanguage) = when (language) {
+    AppLanguage.ENGLISH -> R.string.language_english
+    AppLanguage.FILIPINO -> R.string.language_filipino
 }
