@@ -10,6 +10,7 @@ import com.kwentako.app.ui.lock.AppLock
 import com.kwentako.app.util.AppClock
 import androidx.lifecycle.ProcessLifecycleOwner
 import com.kwentako.app.worker.ReminderScheduler
+import com.kwentako.app.worker.AutoBackupScheduler
 import kotlinx.coroutines.flow.distinctUntilChangedBy
 import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.CoroutineScope
@@ -25,6 +26,7 @@ class KwentaKoApp : Application(), Configuration.Provider {
     @Inject lateinit var seedDefaults: SeedDefaultsUseCase
     @Inject lateinit var notifier: Notifier
     @Inject lateinit var scheduler: ReminderScheduler
+    @Inject lateinit var backupScheduler: AutoBackupScheduler
     @Inject lateinit var settings: SettingsRepository
     @Inject lateinit var appLock: AppLock
     @Inject lateinit var clock: AppClock
@@ -52,6 +54,15 @@ class KwentaKoApp : Application(), Configuration.Provider {
                 .distinctUntilChangedBy { listOf(it.remindersEnabled, it.reminderHour, it.reminderMinute, it.endOfDayReminder, it.endOfDayHour) }
                 .collect { s ->
                     scheduler.schedule(s, replace = !first)
+                    first = false
+                }
+        }
+        appScope.launch {
+            var first = true
+            settings.settings
+                .distinctUntilChangedBy { listOf(it.autoBackupEnabled, it.autoBackupFolder, it.autoBackupFrequency) }
+                .collect { s ->
+                    backupScheduler.schedule(s, replace = !first)
                     first = false
                 }
         }

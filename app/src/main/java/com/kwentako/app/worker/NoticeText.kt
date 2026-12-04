@@ -49,6 +49,7 @@ object NoticeText {
                 else resources.getQuantityString(R.plurals.notice_backup_days, notice.daysSince.toInt(), notice.daysSince),
                 Routes.BACKUP,
             )
+            Notice.AutoBackupFailed -> NoticeContent(getString(R.string.notice_auto_backup_failed_title), getString(R.string.notice_auto_backup_failed_body), Routes.BACKUP)
             Notice.EndOfDay -> NoticeContent(getString(R.string.notice_end_of_day_title), getString(R.string.notice_end_of_day_body), Routes.HOME)
         }
     }

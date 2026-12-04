@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="auto_backup_title">Automatic backup</string>
+    <string name="auto_backup_explain">KwentaKo saves a backup into a folder you choose, by itself. Choose a folder on an SD card or a Google Drive folder so your records are safe even if this phone is lost.</string>
+    <string name="auto_backup_switch">Back up automatically</string>
+    <string name="auto_backup_folder">Backup folder</string>
+    <string name="auto_backup_no_folder">No folder chosen yet</string>
+    <string name="auto_backup_choose_folder">Choose folder</string>
+    <string name="auto_backup_change_folder">Change folder</string>
+    <string name="auto_backup_how_often">How often</string>
+    <string name="auto_backup_daily">Every day</string>
+    <string name="auto_backup_weekly">Every week</string>
+    <string name="auto_backup_keep">Keep the newest</string>
+    <plurals name="auto_backup_keep_value">
+        <item quantity="one">%1$d backup</item>
+        <item quantity="other">%1$d backups</item>
+    </plurals>
+    <string name="auto_backup_when">Backups are made in the evening (around 9 PM). Older ones are removed so the folder doesn\'t fill up.</string>
+    <string name="auto_backup_last">Last automatic backup</string>
+    <string name="auto_backup_not_yet">Not yet</string>
+    <string name="auto_backup_failed">The last backup could not be saved. The folder may have been moved or the SD card removed. Please choose the folder again.</string>
+    <string name="auto_backup_now">Back up to folder now</string>
+    <string name="auto_backup_saved_list">Saved in this folder</string>
+    <string name="auto_backup_none_saved">No automatic backups in this folder yet.</string>
+    <string name="auto_backup_restore_this">Restore</string>
+    <string name="auto_backup_size_kb">%1$s · %2$d KB</string>
+    <string name="msg_auto_backup_saved">Backup saved to %1$s</string>
+    <string name="msg_auto_backup_failed">Could not save to the folder. Please choose the folder again.</string>
+    <string name="notice_auto_backup_failed_title">Automatic backup did not work</string>
+    <string name="notice_auto_backup_failed_body">Your records could not be saved to the backup folder. Tap to choose the folder again.</string>
+</resources>

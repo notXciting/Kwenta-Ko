@@ -92,7 +92,7 @@
     <string name="backup_restore">Choose backup file</string>
     <string name="backup_restore_now">Replace my records</string>
     <string name="backup_restore_confirm">In this backup:\nSales: %1$d\nPurchases: %2$d\nExpenses: %3$d\nItems: %4$d\n\nReplace everything on this phone with it? The app will restart.</string>
-    <string name="backup_not_kwentako">This is not a KwentaKo backup. Please choose a file whose name starts with KwentaKo_Backup.</string>
+    <string name="backup_not_kwentako">This is not a KwentaKo backup. Please choose a file whose name starts with KwentaKo_.</string>
     <string name="backup_too_new">This backup was made by a newer KwentaKo. Please update the app first.</string>
     <string name="backup_damaged">This backup file is damaged and cannot be used.</string>
     <string name="msg_backup_saved">Backup saved</string>

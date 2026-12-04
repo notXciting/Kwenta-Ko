@@ -117,7 +117,7 @@ fun BalancesScreen(onBack: () -> Unit, onOpen: (PartyKind, Long) -> Unit, vm: Ba
                 }
                 items(list, key = { it.id }) { row ->
                     val overdue = row.dueDate != null && !row.dueDate.isAfter(vm.today)
-                    SectionCard(onClick = { onOpen(u.tab, row.id) }) {
+                    SectionCard(modifier = Modifier.animateItem(), onClick = { onOpen(u.tab, row.id) }) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(row.name, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
                             Text(money(row.outstanding), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold,

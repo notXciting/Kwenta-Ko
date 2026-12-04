@@ -108,7 +108,7 @@ fun CategoriesScreen(onBack: () -> Unit, vm: CategoriesViewModel = hiltViewModel
         LazyColumn(Modifier.fillMaxSize().padding(padding), contentPadding = PaddingValues(16.dp, 16.dp, 16.dp, 96.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             item { Text(stringResource(R.string.categories_hint), style = MaterialTheme.typography.bodyMedium) }
             items(active, key = { it.id }) { c ->
-                SectionCard {
+                SectionCard(modifier = Modifier.animateItem()) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(c.name, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                         IconButton(onClick = { vm.move(c, -1) }) { Icon(Icons.Default.ArrowUpward, stringResource(R.string.action_move_up)) }
@@ -120,7 +120,7 @@ fun CategoriesScreen(onBack: () -> Unit, vm: CategoriesViewModel = hiltViewModel
             }
             if (archived.isNotEmpty()) item { Text(stringResource(R.string.categories_archived), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp)) }
             items(archived, key = { it.id }) { c ->
-                SectionCard {
+                SectionCard(modifier = Modifier.animateItem()) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(c.name, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                         IconButton(onClick = { vm.setArchived(c, false) }) { Icon(Icons.Default.Unarchive, stringResource(R.string.action_unarchive)) }

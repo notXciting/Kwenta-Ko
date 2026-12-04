@@ -17,8 +17,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.ExpandLess
-import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.Save
@@ -66,6 +64,8 @@ import com.kwentako.app.domain.usecase.AddExpenseUseCase
 import com.kwentako.app.domain.usecase.ExpenseInput
 import com.kwentako.app.ui.components.BigButton
 import com.kwentako.app.ui.components.ChoiceChips
+import com.kwentako.app.ui.components.ExpandArrow
+import com.kwentako.app.ui.components.Expandable
 import com.kwentako.app.ui.components.DateField
 import com.kwentako.app.ui.components.KTopBar
 import com.kwentako.app.ui.components.MoneyField
@@ -280,10 +280,10 @@ fun ExpenseEditorScreen(onBack: () -> Unit, onSaved: () -> Unit, onManageCategor
             DateField(stringResource(R.string.field_date), vm.date, { vm.date = it })
 
             OutlinedButton(onClick = { more = !more }) {
-                Icon(if (more) Icons.Default.ExpandLess else Icons.Default.ExpandMore, null)
+                ExpandArrow(more)
                 Text(stringResource(R.string.more_options))
             }
-            if (more) {
+            Expandable(more) {
                 TextInput(stringResource(R.string.field_note), vm.note, { vm.note = it }, singleLine = false)
                 Text(stringResource(R.string.field_payment_method), style = MaterialTheme.typography.titleSmall)
                 ChoiceChips(PaymentMethod.entries, vm.paymentMethod, { stringResource(it.label()) }, { vm.paymentMethod = if (vm.paymentMethod == it) null else it })

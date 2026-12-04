@@ -4,7 +4,7 @@
 
 KwentaKo is an offline Android app for running a small resale business, such as selling rice by the sack or by the kilo. It tracks stock, sales, purchases, utang (money owed to you and money you owe) and expenses, including the gas and other costs of deliveries and pickups. It is designed for a non-technical store owner, so it uses big buttons, large text, and as few steps as possible.
 
-> **Status: complete.** Store records, delivery and pickup costs, reminders, reports with export, receipts, backup and restore, the app lock, five color themes, and the Soft Cards design with a bottom bar.
+> **Status: complete.** Store records, delivery and pickup costs, reminders, reports with export, receipts, backup and restore (including automatic backup to a chosen folder), the app lock, five color themes, and the Soft Cards design with a bottom bar and smooth page and button animations.
 
 ## Build and run
 
@@ -48,7 +48,7 @@ com.kwentako.app
 │                       AddExpense, ManageExpenseCategory, ApplyTransportCost, SaveItem, ManageParty,
 │                       BuildReport, PlanReminders…
 ├── data/export         Report CSV/PDF, sale receipts (PDF/PNG), FileProvider sharing
-├── data/backup         Backup, checked restore with a safety copy, app restart
+├── data/backup         Backup, automatic backup to a chosen folder, checked restore with a safety copy, app restart
 ├── di                  Hilt modules
 ├── worker              Daily check + end-of-day workers, ReminderScheduler, Notifier, reboot receiver
 ├── ui
@@ -165,6 +165,8 @@ Open a sale and tap **Share receipt**. The receipt appears on screen first. Then
 - **Save backup to phone**: pick a folder, for example Downloads.
 - **Send backup**: send it to Google Drive or email it to yourself. The file is named like *KwentaKo_Backup_2026-12-01.db*.
 - KwentaKo reminds you every week if you haven't made a backup.
+- **Automatic backup**: tap **Choose folder** and pick a folder (an SD card or a Google Drive folder is safest). KwentaKo saves a backup there right away, then every day or every week at about 9 PM, named like *KwentaKo_AutoBackup_2026-12-01.db*. It keeps the newest 3, 7, 14 or 30 and removes older ones; other files in the folder are never touched. If the folder can't be reached (moved, SD card removed), you get a notification and a warning on the Backup screen.
+- The backups in that folder are listed on the Backup screen; tap **Restore** next to one to restore it.
 - **Restore**: choose a backup file. KwentaKo checks the file first and tells you what is inside, then replaces the records on this phone and restarts. A safety copy of what was there before is kept.
 - Not included in a backup: receipt photos, and settings like your business name and PIN.
 

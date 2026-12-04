@@ -1,6 +1,25 @@
 package com.kwentako.app.ui.navigation
 
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.draw.scale
+import androidx.navigation.NavBackStackEntry
+import com.kwentako.app.ui.components.Motion
+import com.kwentako.app.ui.components.withTapFeedback
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -136,7 +155,14 @@ fun KwentaKoRoot(
     val route = current?.destination?.route
     val showBar = route in BottomTab.entries.map { it.route }
     Scaffold(
-        bottomBar = { if (showBar) BottomBar(route) { tab -> nav.navigateToTab(tab.route) } },
+        bottomBar = {
+            // The bar slides away on inner screens (an item, a sale) and back up on the four tabs.
+            AnimatedVisibility(
+                visible = showBar,
+                enter = slideInVertically(tween(Motion.MEDIUM, easing = Motion.Decelerate)) { it } + fadeIn(tween(Motion.MEDIUM)),
+                exit = slideOutVertically(tween(Motion.SHORT + 50, easing = Motion.Accelerate)) { it } + fadeOut(tween(Motion.SHORT)),
+            ) { BottomBar(route) { tab -> nav.navigateToTab(tab.route) } }
+        },
         snackbarHost = { SnackbarHost(snackbar) },
         // Only the bottom bar's own height comes from here; each screen handles the system bars itself.
         contentWindowInsets = WindowInsets(0),
@@ -159,10 +185,17 @@ enum class BottomTab(val route: String, val label: Int, val icon: ImageVector) {
 private fun BottomBar(currentRoute: String?, onSelect: (BottomTab) -> Unit) {
     NavigationBar(containerColor = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {
         BottomTab.entries.forEach { tab ->
+            val selected = currentRoute == tab.route
+            // The chosen tab's icon gives a small springy pop.
+            val iconScale by animateFloatAsState(
+                if (selected) 1.12f else 1f,
+                spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMediumLow),
+                label = "tab-icon",
+            )
             NavigationBarItem(
-                selected = currentRoute == tab.route,
-                onClick = { onSelect(tab) },
-                icon = { Icon(tab.icon, contentDescription = null) },
+                selected = selected,
+                onClick = withTapFeedback { onSelect(tab) },
+                icon = { Icon(tab.icon, contentDescription = null, modifier = Modifier.scale(iconScale)) },
                 label = { Text(stringResource(tab.label), style = MaterialTheme.typography.labelMedium) },
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -183,7 +216,14 @@ private fun NavHostController.navigateToTab(route: String) = navigate(route) {
 @Composable
 private fun AppNavHost(nav: NavHostController, startDestination: String) {
     val back: () -> Unit = { nav.popBackStack() }
-    NavHost(nav, startDestination = startDestination) {
+    NavHost(
+        nav,
+        startDestination = startDestination,
+        enterTransition = { if (isTabSwitch()) tabEnter() else forwardEnter() },
+        exitTransition = { if (isTabSwitch()) tabExit() else forwardExit() },
+        popEnterTransition = { if (isTabSwitch()) tabEnter() else backEnter() },
+        popExitTransition = { if (isTabSwitch()) tabExit() else backExit() },
+    ) {
         composable(Routes.ONBOARDING) {
             OnboardingScreen(
                 onFinished = { reviewCategories ->
@@ -258,3 +298,30 @@ private fun AppNavHost(nav: NavHostController, startDestination: String) {
         composable(Routes.BACKUP) { BackupScreen(onBack = back) }
     }
 }
+
+/*
+ * Page transitions. Opening a screen slides it in from the right over the old one, and Back slides it
+ * away to the right (so "deeper" always feels like the same direction; with Android's predictive back
+ * the screen follows the finger). Switching between the bottom tabs is a quick fade, because tabs are
+ * side by side, not deeper.
+ */
+private val NavBackStackEntry.isTab get() = BottomTab.entries.any { it.route == destination.route }
+
+private fun AnimatedContentTransitionScope<NavBackStackEntry>.isTabSwitch() = initialState.isTab && targetState.isTab
+
+private fun tabEnter(): EnterTransition =
+    fadeIn(tween(Motion.MEDIUM - 80, delayMillis = 70)) + scaleIn(tween(Motion.MEDIUM, delayMillis = 70, easing = Motion.Decelerate), initialScale = 0.97f)
+
+private fun tabExit(): ExitTransition = fadeOut(tween(Motion.SHORT - 60))
+
+private fun forwardEnter(): EnterTransition =
+    slideInHorizontally(tween(Motion.MEDIUM + 50, easing = Motion.Decelerate)) { it / 3 } + fadeIn(tween(Motion.MEDIUM))
+
+private fun forwardExit(): ExitTransition =
+    slideOutHorizontally(tween(Motion.MEDIUM + 50, easing = Motion.Decelerate)) { -it / 10 } + fadeOut(tween(Motion.MEDIUM, easing = Motion.Accelerate), targetAlpha = 0.4f)
+
+private fun backEnter(): EnterTransition =
+    slideInHorizontally(tween(Motion.MEDIUM, easing = Motion.Decelerate)) { -it / 10 } + fadeIn(tween(Motion.MEDIUM), initialAlpha = 0.4f)
+
+private fun backExit(): ExitTransition =
+    slideOutHorizontally(tween(Motion.MEDIUM, easing = Motion.Accelerate)) { it / 3 } + fadeOut(tween(Motion.SHORT + 50, delayMillis = 60))

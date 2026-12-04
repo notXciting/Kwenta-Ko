@@ -1,5 +1,9 @@
 package com.kwentako.app.ui.screens.home
 
+import androidx.compose.runtime.remember
+import com.kwentako.app.ui.components.animatedAmount
+import com.kwentako.app.ui.components.pressScale
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -208,18 +212,20 @@ fun HomeScreen(nav: NavController, vm: HomeViewModel = hiltViewModel()) {
 /** The one big number on Home: today's sales, with today's profit under it. */
 @Composable
 private fun TodayHero(s: HomeState, onClick: () -> Unit) {
+    val press = remember { MutableInteractionSource() }
     Surface(
         onClick = onClick,
         shape = MaterialTheme.shapes.extraLarge,
         color = MaterialTheme.colorScheme.primary,
         contentColor = MaterialTheme.colorScheme.onPrimary,
-        modifier = Modifier.fillMaxWidth(),
+        interactionSource = press,
+        modifier = Modifier.pressScale(press, 0.97f).fillMaxWidth(),
     ) {
         Column(Modifier.padding(22.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             if (s.businessName.isNotBlank()) Text(s.businessName, style = MaterialTheme.typography.titleMedium)
             Text(stringResource(R.string.home_today_sales), style = MaterialTheme.typography.bodyLarge)
-            Text(money(s.todaySales), style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold)
-            Text(stringResource(R.string.home_today_profit_value, money(s.todayProfit)), style = MaterialTheme.typography.titleMedium)
+            Text(money(animatedAmount(s.todaySales)), style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.home_today_profit_value, money(animatedAmount(s.todayProfit))), style = MaterialTheme.typography.titleMedium)
         }
     }
 }
@@ -239,7 +245,8 @@ private fun MoneyRow(icon: ImageVector, label: String, value: String, valueColor
 
 @Composable
 private fun AlertCard(icon: ImageVector, title: String, body: String, onClick: () -> Unit) {
-    Surface(onClick = onClick, shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.errorContainer, contentColor = MaterialTheme.colorScheme.onErrorContainer) {
+    val press = remember { MutableInteractionSource() }
+    Surface(onClick = onClick, interactionSource = press, modifier = Modifier.pressScale(press, 0.97f), shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.errorContainer, contentColor = MaterialTheme.colorScheme.onErrorContainer) {
         Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(icon, contentDescription = null)
             Column(Modifier.weight(1f)) {

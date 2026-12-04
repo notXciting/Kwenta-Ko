@@ -146,7 +146,7 @@ fun ItemDetailScreen(onBack: () -> Unit, onEdit: (Long) -> Unit, vm: ItemDetailV
             }
             if (movements.isNotEmpty()) item { Text(stringResource(R.string.item_movements), style = MaterialTheme.typography.titleMedium) }
             items(movements.take(50), key = { it.id }) { m ->
-                Row {
+                Row(Modifier.animateItem()) {
                     Text("${m.date.display()} · ${stringResource(m.source.label())}", modifier = Modifier.weight(1f))
                     Text(
                         (if (m.change > 0) "+" else "") + stringResource(R.string.qty_with_unit, formatQty(m.change), row.item.baseUnit),

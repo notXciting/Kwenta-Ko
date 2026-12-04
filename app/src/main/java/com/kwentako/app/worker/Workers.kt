@@ -4,7 +4,9 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import androidx.hilt.work.HiltWorker
+import androidx.work.Constraints
 import androidx.work.CoroutineWorker
+import com.kwentako.app.data.backup.AutoBackup
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
@@ -61,6 +63,53 @@ class EndOfDayWorker @AssistedInject constructor(
         val s = settings.current()
         if (s.remindersEnabled && s.endOfDayReminder) notifier.post(Notice.EndOfDay)
         return Result.success()
+    }
+}
+
+/** Saves the automatic backup into the owner's folder; tells them if the folder can't be reached. */
+@HiltWorker
+class AutoBackupWorker @AssistedInject constructor(
+    @Assisted context: Context,
+    @Assisted params: WorkerParameters,
+    private val autoBackup: AutoBackup,
+    private val notifier: Notifier,
+    private val settings: SettingsRepository,
+) : CoroutineWorker(context, params) {
+    override suspend fun doWork(): Result {
+        if (!settings.current().autoBackupEnabled) return Result.success()
+        when (autoBackup.runNow()) {
+            is AutoBackup.Result.Saved -> notifier.cancel(Notice.AutoBackupFailed)
+            AutoBackup.Result.Failed -> notifier.post(Notice.AutoBackupFailed)
+            AutoBackup.Result.NoFolder -> Unit
+        }
+        // A missing folder won't fix itself by retrying; the next scheduled run tries again.
+        return Result.success()
+    }
+}
+
+/** Schedules (or cancels) the automatic backup from the settings: every day or week, in the evening. */
+@Singleton
+class AutoBackupScheduler @Inject constructor(@ApplicationContext private val context: Context) {
+    fun schedule(s: AppSettings, replace: Boolean, now: ZonedDateTime = ZonedDateTime.now(ZoneId.systemDefault())) {
+        val wm = WorkManager.getInstance(context)
+        if (!s.autoBackupEnabled || s.autoBackupFolder == null) {
+            wm.cancelUniqueWork(AUTO_BACKUP_WORK)
+            return
+        }
+        wm.enqueueUniquePeriodicWork(
+            AUTO_BACKUP_WORK,
+            if (replace) ExistingPeriodicWorkPolicy.CANCEL_AND_REENQUEUE else ExistingPeriodicWorkPolicy.KEEP,
+            PeriodicWorkRequestBuilder<AutoBackupWorker>(s.autoBackupFrequency.days, TimeUnit.DAYS)
+                .setInitialDelay(ReminderTime.delayUntilNext(now, BACKUP_HOUR, 0).toMillis(), TimeUnit.MILLISECONDS)
+                .setConstraints(Constraints.Builder().setRequiresBatteryNotLow(true).build())
+                .build(),
+        )
+    }
+
+    companion object {
+        const val AUTO_BACKUP_WORK = "kwentako_auto_backup"
+        /** 9 PM: after the store closes, when the day's records are in. */
+        const val BACKUP_HOUR = 21
     }
 }
 

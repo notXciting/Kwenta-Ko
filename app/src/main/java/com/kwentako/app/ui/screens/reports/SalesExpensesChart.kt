@@ -1,5 +1,6 @@
 package com.kwentako.app.ui.screens.reports
 
+import com.kwentako.app.ui.components.Expandable
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -169,7 +170,7 @@ fun SalesExpensesChart(buckets: List<ChartBucket>, modifier: Modifier = Modifier
         TextButton(onClick = { showTable = !showTable }) {
             Text(stringResource(if (showTable) R.string.chart_hide_numbers else R.string.chart_show_numbers))
         }
-        if (showTable) {
+        Expandable(showTable, spacing = 10.dp) {
             buckets.forEach { row ->
                 InfoRow(periodLabel(row, granularity, labelFormat), "${money(row.sales)} / ${money(row.expenses)}")
             }

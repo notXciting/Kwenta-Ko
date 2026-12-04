@@ -23,6 +23,9 @@ enum class ThemeMode { SYSTEM, LIGHT, DARK }
 /** Colour themes; each has its own light and dark version. PALAY is the original green. */
 enum class ColorTheme { PALAY, BIGAS, DAGAT, UBE, HIGH_CONTRAST }
 
+/** How often the automatic backup runs. */
+enum class AutoBackupFrequency(val days: Long) { DAILY(1), WEEKLY(7) }
+
 /** All user settings. Defaults are what a brand-new install sees. */
 data class AppSettings(
     val businessName: String = "",
@@ -50,6 +53,15 @@ data class AppSettings(
     val pinHash: String? = null,
     val pinSalt: String? = null,
     val biometricUnlock: Boolean = false,
+    /** Automatic backup into a folder the owner picked (a content:// tree URI). */
+    val autoBackupEnabled: Boolean = false,
+    val autoBackupFolder: String? = null,
+    val autoBackupFrequency: AutoBackupFrequency = AutoBackupFrequency.DAILY,
+    /** How many automatic backups to keep in the folder; older ones are removed. */
+    val autoBackupKeep: Int = 7,
+    val lastAutoBackupMillis: Long? = null,
+    /** The last automatic backup could not be saved (e.g. the folder was removed or the SD card taken out). */
+    val autoBackupFailed: Boolean = false,
 )
 
 interface SettingsRepository {
@@ -94,6 +106,12 @@ class DataStoreSettingsRepository @Inject constructor(
         val pinHash = stringPreferencesKey("pin_hash")
         val pinSalt = stringPreferencesKey("pin_salt")
         val biometric = booleanPreferencesKey("biometric_unlock")
+        val autoBackup = booleanPreferencesKey("auto_backup")
+        val autoBackupFolder = stringPreferencesKey("auto_backup_folder")
+        val autoBackupFrequency = stringPreferencesKey("auto_backup_frequency")
+        val autoBackupKeep = intPreferencesKey("auto_backup_keep")
+        val lastAutoBackup = longPreferencesKey("last_auto_backup_millis")
+        val autoBackupFailed = booleanPreferencesKey("auto_backup_failed")
     }
 
     override val settings: Flow<AppSettings> = store.data.map(::fromPreferences)
@@ -125,6 +143,13 @@ class DataStoreSettingsRepository @Inject constructor(
             pinHash = p[Keys.pinHash],
             pinSalt = p[Keys.pinSalt],
             biometricUnlock = p[Keys.biometric] ?: d.biometricUnlock,
+            autoBackupEnabled = p[Keys.autoBackup] ?: d.autoBackupEnabled,
+            autoBackupFolder = p[Keys.autoBackupFolder],
+            autoBackupFrequency = p[Keys.autoBackupFrequency]
+                ?.let { runCatching { AutoBackupFrequency.valueOf(it) }.getOrNull() } ?: d.autoBackupFrequency,
+            autoBackupKeep = p[Keys.autoBackupKeep] ?: d.autoBackupKeep,
+            lastAutoBackupMillis = p[Keys.lastAutoBackup],
+            autoBackupFailed = p[Keys.autoBackupFailed] ?: d.autoBackupFailed,
         )
     }
 
@@ -154,6 +179,12 @@ class DataStoreSettingsRepository @Inject constructor(
             p.setOrRemove(Keys.pinHash, s.pinHash)
             p.setOrRemove(Keys.pinSalt, s.pinSalt)
             p[Keys.biometric] = s.biometricUnlock
+            p[Keys.autoBackup] = s.autoBackupEnabled
+            p.setOrRemove(Keys.autoBackupFolder, s.autoBackupFolder)
+            p[Keys.autoBackupFrequency] = s.autoBackupFrequency.name
+            p[Keys.autoBackupKeep] = s.autoBackupKeep
+            p.setOrRemove(Keys.lastAutoBackup, s.lastAutoBackupMillis)
+            p[Keys.autoBackupFailed] = s.autoBackupFailed
         }
     }
 }

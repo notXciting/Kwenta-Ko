@@ -38,6 +38,28 @@ import androidx.lifecycle.viewModelScope
 import com.kwentako.app.R
 import com.kwentako.app.data.backup.BackupCheck
 import com.kwentako.app.data.backup.BackupManager
+import com.kwentako.app.data.backup.AutoBackup
+import com.kwentako.app.data.backup.SafBackupFolderOpener
+import com.kwentako.app.data.backup.SavedBackup
+import com.kwentako.app.data.repository.AppSettings
+import com.kwentako.app.data.repository.AutoBackupFrequency
+import com.kwentako.app.ui.components.ChoiceChips
+import com.kwentako.app.ui.components.Expandable
+import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.filled.Backup
+import androidx.compose.material.icons.filled.Folder
+import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material3.Icon
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.ui.res.pluralStringResource
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import com.kwentako.app.data.export.FileSharing
 import com.kwentako.app.data.export.shareFailed
 import com.kwentako.app.data.repository.SettingsRepository
@@ -65,6 +87,8 @@ class BackupViewModel @Inject constructor(
     private val backup: BackupManager,
     private val settingsRepo: SettingsRepository,
     private val messenger: UserMessenger,
+    private val autoBackup: AutoBackup,
+    private val folders: SafBackupFolderOpener,
 ) : ViewModel() {
     val settings = settingsRepo.settings.stateIn(viewModelScope, SharingStarted.Eagerly, null)
     var busy by mutableStateOf(false)
@@ -76,7 +100,47 @@ class BackupViewModel @Inject constructor(
     private val shares = Channel<File>(Channel.BUFFERED)
     val shareRequests = shares.receiveAsFlow()
 
+    /** The chosen backup folder's name, and the automatic backups saved in it. */
+    var folderName by mutableStateOf<String?>(null)
+        private set
+    var saved by mutableStateOf<List<SavedBackup>>(emptyList())
+        private set
+
+    init { viewModelScope.launch { refreshFolder() } }
+
     fun suggestedName() = backup.suggestedName()
+
+    /** Turning on without a folder is handled by the screen (it opens the folder picker first). */
+    fun setAutoBackup(on: Boolean) = viewModelScope.launch { settingsRepo.update { it.copy(autoBackupEnabled = on) } }
+
+    /** The owner picked a folder: keep access to it, turn automatic backup on, and save one right away. */
+    fun chooseFolder(uri: Uri) = work {
+        folders.remember(uri, settingsRepo.current().autoBackupFolder)
+        settingsRepo.update { it.copy(autoBackupFolder = uri.toString(), autoBackupEnabled = true, autoBackupFailed = false) }
+        backUpToFolder()
+    }
+
+    fun backUpNow() = work { backUpToFolder() }
+
+    fun setFrequency(f: AutoBackupFrequency) = viewModelScope.launch { settingsRepo.update { it.copy(autoBackupFrequency = f) } }
+
+    fun setKeep(n: Int) = viewModelScope.launch { settingsRepo.update { it.copy(autoBackupKeep = n) } }
+
+    fun pickSaved(b: SavedBackup) = work { pending = backup.stage(autoBackup.open(b)) }
+
+    private suspend fun backUpToFolder() {
+        when (autoBackup.runNow()) {
+            is AutoBackup.Result.Saved -> messenger.show(uiText(R.string.msg_auto_backup_saved, autoBackup.folderName().orEmpty()))
+            AutoBackup.Result.Failed -> messenger.show(uiText(R.string.msg_auto_backup_failed))
+            AutoBackup.Result.NoFolder -> Unit
+        }
+        refreshFolder()
+    }
+
+    private suspend fun refreshFolder() {
+        folderName = autoBackup.folderName()
+        saved = autoBackup.saved()
+    }
 
     /** "Save to phone": writes into the file the owner chose (Downloads, SD card, Drive folder…). */
     fun saveTo(uri: Uri) = work {
@@ -115,6 +179,7 @@ fun BackupScreen(onBack: () -> Unit, vm: BackupViewModel = hiltViewModel()) {
     LaunchedEffect(vm) { vm.shareRequests.collect { if (!FileSharing.share(context, it, FileSharing.DB, shareTitle)) shareFailed(context) } }
     val saveLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(FileSharing.DB)) { uri -> uri?.let(vm::saveTo) }
     val openLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(vm::pickRestore) }
+    val folderLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri -> uri?.let(vm::chooseFolder) }
     Scaffold(topBar = { KTopBar(stringResource(R.string.backup_title), onBack) }) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             SectionCard {
@@ -129,6 +194,7 @@ fun BackupScreen(onBack: () -> Unit, vm: BackupViewModel = hiltViewModel()) {
                 Text(stringResource(R.string.backup_weekly_reminder), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
                 Switch(s?.weeklyBackupReminder ?: true, vm::setWeeklyReminder)
             }
+            s?.let { AutoBackupCard(it, vm, onChooseFolder = { folderLauncher.launch(null) }) }
             SectionCard(title = stringResource(R.string.backup_restore_title)) {
                 Text(stringResource(R.string.backup_restore_explain), style = MaterialTheme.typography.bodyMedium)
                 BigButton(stringResource(R.string.backup_restore), { openLauncher.launch(arrayOf("*/*")) }, icon = Icons.Default.Restore, enabled = !vm.busy,
@@ -159,3 +225,69 @@ fun BackupScreen(onBack: () -> Unit, vm: BackupViewModel = hiltViewModel()) {
         )
     }
 }
+
+@Composable
+private fun AutoBackupCard(s: AppSettings, vm: BackupViewModel, onChooseFolder: () -> Unit) {
+    val hasFolder = s.autoBackupFolder != null
+    SectionCard(title = stringResource(R.string.auto_backup_title)) {
+        Text(stringResource(R.string.auto_backup_explain), style = MaterialTheme.typography.bodyMedium)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.auto_backup_switch), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+            Switch(
+                checked = s.autoBackupEnabled && hasFolder,
+                // Turning it on needs a folder first: open the picker, and it switches on once one is chosen.
+                onCheckedChange = { on -> if (on && !hasFolder) onChooseFolder() else vm.setAutoBackup(on) },
+                enabled = !vm.busy,
+            )
+        }
+        InfoRow(stringResource(R.string.auto_backup_folder), vm.folderName ?: stringResource(R.string.auto_backup_no_folder), bold = true)
+        OutlinedButton(onClick = onChooseFolder, enabled = !vm.busy, modifier = Modifier.fillMaxWidth()) {
+            Icon(Icons.Default.Folder, contentDescription = null)
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(if (hasFolder) R.string.auto_backup_change_folder else R.string.auto_backup_choose_folder), style = MaterialTheme.typography.labelLarge)
+        }
+        Expandable(s.autoBackupEnabled && hasFolder) {
+            Text(stringResource(R.string.auto_backup_how_often), style = MaterialTheme.typography.titleSmall)
+            ChoiceChips(AutoBackupFrequency.entries, s.autoBackupFrequency, {
+                stringResource(if (it == AutoBackupFrequency.DAILY) R.string.auto_backup_daily else R.string.auto_backup_weekly)
+            }, vm::setFrequency)
+            Text(stringResource(R.string.auto_backup_keep), style = MaterialTheme.typography.titleSmall)
+            ChoiceChips(KEEP_CHOICES, s.autoBackupKeep, { pluralStringResource(R.plurals.auto_backup_keep_value, it, it) }, vm::setKeep)
+            Text(stringResource(R.string.auto_backup_when), style = MaterialTheme.typography.bodySmall)
+            InfoRow(
+                stringResource(R.string.auto_backup_last),
+                s.lastAutoBackupMillis?.let { formatDateTime(it) } ?: stringResource(R.string.auto_backup_not_yet),
+            )
+        }
+        Expandable(s.autoBackupFailed && hasFolder) {
+            Surface(color = MaterialTheme.colorScheme.errorContainer, contentColor = MaterialTheme.colorScheme.onErrorContainer, shape = MaterialTheme.shapes.medium) {
+                Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Default.Warning, contentDescription = null)
+                    Spacer(Modifier.width(10.dp))
+                    Text(stringResource(R.string.auto_backup_failed), style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+        }
+        if (hasFolder) {
+            BigButton(stringResource(R.string.auto_backup_now), vm::backUpNow, icon = Icons.Default.Backup, enabled = !vm.busy)
+            Text(stringResource(R.string.auto_backup_saved_list), style = MaterialTheme.typography.titleSmall)
+            if (vm.saved.isEmpty()) Text(stringResource(R.string.auto_backup_none_saved), style = MaterialTheme.typography.bodyMedium)
+            vm.saved.forEach { b ->
+                Row(Modifier.fillMaxWidth().animateContentSize(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        stringResource(R.string.auto_backup_size_kb, b.date?.display() ?: b.name, (b.sizeBytes / 1024).toInt()),
+                        style = MaterialTheme.typography.bodyLarge,
+                        modifier = Modifier.weight(1f),
+                    )
+                    TextButton(onClick = { vm.pickSaved(b) }, enabled = !vm.busy) { Text(stringResource(R.string.auto_backup_restore_this)) }
+                }
+            }
+        }
+    }
+}
+
+private val KEEP_CHOICES = listOf(3, 7, 14, 30)
+
+private fun formatDateTime(millis: Long): String =
+    DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT)
+        .format(Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault()))

@@ -157,7 +157,7 @@ fun PartyListScreen(onBack: () -> Unit, onOpen: (PartyKind, Long) -> Unit, vm: P
             )
             LazyColumn(contentPadding = PaddingValues(bottom = 96.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(list, key = { it.id }) { row ->
-                    SectionCard(onClick = { onOpen(vm.kind, row.id) }) {
+                    SectionCard(modifier = Modifier.animateItem(), onClick = { onOpen(vm.kind, row.id) }) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Column(Modifier.weight(1f)) {
                                 Text(row.name, style = MaterialTheme.typography.titleLarge)
@@ -347,7 +347,7 @@ fun PartyDetailScreen(
             item { Text(stringResource(R.string.transactions_title), style = MaterialTheme.typography.titleMedium) }
             if (txns.isEmpty()) item { Text(stringResource(R.string.party_no_txns), style = MaterialTheme.typography.bodyLarge) }
             items(txns, key = { it.id }) { t ->
-                SectionCard(onClick = { onOpenTxn(t.mode, t.id) }) {
+                SectionCard(modifier = Modifier.animateItem(), onClick = { onOpenTxn(t.mode, t.id) }) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(t.date.display(), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                         t.saleStatus?.let { SaleStatusBadge(it) }

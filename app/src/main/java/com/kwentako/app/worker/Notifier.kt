@@ -60,7 +60,7 @@ class Notifier @Inject constructor(@ApplicationContext private val context: Cont
         if (!canPost()) return
         val shown = notices.groupBy { it.channel }.flatMap { (_, list) -> list.take(MAX_PER_CHANNEL) }
         shown.forEach(::post)
-        val keep = shown.map { it.key }.toSet() + Notice.EndOfDay.key
+        val keep = shown.map { it.key }.toSet() + Notice.EndOfDay.key + Notice.AutoBackupFailed.key
         manager.activeNotifications.filter { it.tag != null && it.tag !in keep }.forEach { manager.cancel(it.tag, it.id) }
     }
 
@@ -81,6 +81,9 @@ class Notifier @Inject constructor(@ApplicationContext private val context: Cont
         text.actionLabel?.let { builder.addAction(0, it, openIntent(notice.key + "-action", text.route)) }
         NotificationManagerCompat.from(context).notify(notice.key, notice.channel.ordinal, builder.build())
     }
+
+    /** Removes [notice] if it is showing (e.g. a backup warning after a backup worked again). */
+    fun cancel(notice: Notice) = NotificationManagerCompat.from(context).cancel(notice.key, notice.channel.ordinal)
 
     private fun openIntent(requestKey: String, route: String): PendingIntent {
         val intent = Intent(context, MainActivity::class.java)

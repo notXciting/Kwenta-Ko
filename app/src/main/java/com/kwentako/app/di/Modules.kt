@@ -50,4 +50,5 @@ abstract class AppBindings {
     @Binds @Singleton abstract fun settingsRepository(impl: DataStoreSettingsRepository): SettingsRepository
     @Binds @Singleton abstract fun stringResolver(impl: AndroidStringResolver): StringResolver
     @Binds @Singleton abstract fun appClock(impl: SystemAppClock): AppClock
+    @Binds abstract fun backupFolderOpener(impl: com.kwentako.app.data.backup.SafBackupFolderOpener): com.kwentako.app.data.backup.BackupFolderOpener
 }

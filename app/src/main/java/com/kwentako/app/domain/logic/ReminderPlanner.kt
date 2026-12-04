@@ -46,6 +46,12 @@ sealed interface Notice {
         override val channel get() = NoticeChannel.BACKUP
     }
 
+    /** The automatic backup could not be saved into its folder. */
+    data object AutoBackupFailed : Notice {
+        override val key get() = "auto-backup-failed"
+        override val channel get() = NoticeChannel.BACKUP
+    }
+
     data object EndOfDay : Notice {
         override val key get() = "end-of-day"
         override val channel get() = NoticeChannel.EXPENSES

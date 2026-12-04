@@ -3,6 +3,8 @@
 package com.kwentako.app.ui.components
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.BorderStroke
@@ -11,6 +13,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -101,10 +104,12 @@ fun BigButton(
     container: Color = MaterialTheme.colorScheme.primary,
     content: Color = MaterialTheme.colorScheme.onPrimary,
 ) {
+    val press = remember { MutableInteractionSource() }
     Button(
-        onClick = onClick,
+        onClick = withTapFeedback(onClick),
         enabled = enabled,
-        modifier = modifier.fillMaxWidth().heightIn(min = 58.dp),
+        interactionSource = press,
+        modifier = modifier.pressScale(press).fillMaxWidth().heightIn(min = 58.dp),
         shape = MaterialTheme.shapes.medium,
         colors = ButtonDefaults.buttonColors(containerColor = container, contentColor = content),
         elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
@@ -120,13 +125,15 @@ fun BigButton(
 /** Square-ish quick action tile for the home screen. */
 @Composable
 fun ActionTile(text: String, icon: ImageVector, onClick: () -> Unit, modifier: Modifier = Modifier, accent: Boolean = false) {
+    val press = remember { MutableInteractionSource() }
     Surface(
-        onClick = onClick,
+        onClick = withTapFeedback(onClick),
         color = MaterialTheme.colorScheme.surface,
         contentColor = MaterialTheme.colorScheme.onSurface,
         shape = MaterialTheme.shapes.large,
         shadowElevation = 1.dp,
-        modifier = modifier.heightIn(min = 104.dp),
+        interactionSource = press,
+        modifier = modifier.pressScale(press, 0.94f).heightIn(min = 104.dp),
     ) {
         Column(Modifier.padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
             IconCircle(icon, accent)
@@ -147,10 +154,14 @@ fun IconCircle(icon: ImageVector, accent: Boolean = false, size: Dp = 52.dp) {
 }
 
 @Composable
-fun SectionCard(modifier: Modifier = Modifier, title: String? = null, onClick: (() -> Unit)? = null, content: @Composable () -> Unit) {
+fun SectionCard(modifier: Modifier = Modifier, title: String? = null, onClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
+    val press = remember { MutableInteractionSource() }
     val base = modifier.fillMaxWidth()
     Card(
-        modifier = if (onClick != null) base.clip(MaterialTheme.shapes.large).clickable(onClick = onClick) else base,
+        modifier = if (onClick != null) {
+            base.pressScale(press, 0.98f).clip(MaterialTheme.shapes.large)
+                .clickable(interactionSource = press, indication = LocalIndication.current, onClick = onClick)
+        } else base,
         shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface, contentColor = MaterialTheme.colorScheme.onSurface),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
